@@ -1330,5 +1330,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "generateCardTitle": "Couldn't see your dietitian?",
+  "generateCardBody": "Get a 7-day plan like your last one, as a PDF too."
 }

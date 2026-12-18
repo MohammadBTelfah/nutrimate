@@ -203,12 +203,13 @@ void main() {
     ]);
     await tapKey(tester, 'openMenu');
     await tapKey(tester, 'nav_plans');
-    await tapKey(tester, 'uploadPlan');
-    await tapKey(tester, 'generatePlan');
+    // A clear card on the plans list, not only inside the add menu.
+    expect(find.byKey(const Key('generateCard')), findsOneWidget);
+    await tapKey(tester, 'generateCardGo');
     // Paid call: nothing happens until the user confirms.
     expect(plans.generatedLang, isNull);
     await tapKey(tester, 'confirmGenerate');
-    expect(plans.generatedLang, 'en');
+    expect(plans.generatedLang, 'ar');
     expect(find.byKey(const Key('aiPlanBanner')), findsOneWidget);
     expect(find.byKey(const Key('day_7')), findsOneWidget);
 

@@ -109,10 +109,10 @@ class _PlansScreenState extends ConsumerState<PlansScreen> {
       ),
     );
     if (ok != true || !mounted) return;
-    final lang = Localizations.localeOf(context).languageCode == 'ar' ? 'ar' : 'en';
     setState(() => _uploading = true);
     try {
-      final id = await ref.read(plansRepositoryProvider).generate(lang);
+      // The plan is written in Arabic, like the dietitian's.
+      final id = await ref.read(plansRepositoryProvider).generate('ar');
       ref.invalidate(plansListProvider);
       if (mounted) context.push('/plans/$id');
     } catch (e) {
@@ -121,6 +121,38 @@ class _PlansScreenState extends ConsumerState<PlansScreen> {
       if (mounted) setState(() => _uploading = false);
     }
   }
+
+  /// "Couldn't see your dietitian this week?" — the AI plan, one tap from the list.
+  Widget _generateCard(AppLocalizations t) => Card(
+        key: const Key('generateCard'),
+        color: AppColors.secondary,
+        margin: EdgeInsets.zero,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: _uploading ? null : _generate,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(children: [
+              const IconBadge(Icons.auto_awesome_rounded, onDark: true),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(t.generateCardTitle, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppColors.cream50)),
+                  const SizedBox(height: 4),
+                  Text(t.generateCardBody, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.cream200)),
+                ]),
+              ),
+              const SizedBox(width: 8),
+              FilledButton(
+                key: const Key('generateCardGo'),
+                style: FilledButton.styleFrom(backgroundColor: AppColors.accent, minimumSize: const Size(0, 44)),
+                onPressed: _uploading ? null : _generate,
+                child: Text(t.generatePlanGo),
+              ),
+            ]),
+          ),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -165,12 +197,18 @@ class _PlansScreenState extends ConsumerState<PlansScreen> {
             data: (list) => list.isEmpty
                 ? ListView(
                     padding: const EdgeInsets.all(24),
-                    children: [EmptyState(icon: Icons.description_rounded, message: Text(t.noPlansYet, key: const Key('noPlans')))],
+                    children: [
+                      _generateCard(t),
+                      gap16,
+                      EmptyState(icon: Icons.description_rounded, message: Text(t.noPlansYet, key: const Key('noPlans'))),
+                    ],
                   )
                 : ListView.builder(
                     padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 96),
-                    itemCount: list.length,
-                    itemBuilder: (_, i) {
+                    itemCount: list.length + 1,
+                    itemBuilder: (_, index) {
+                      if (index == 0) return Padding(padding: const EdgeInsets.only(bottom: 12), child: _generateCard(t));
+                      final i = index - 1;
                       final p = list[i];
                       return Entrance(index: i, child: Card(
                         margin: const EdgeInsets.only(bottom: 12),

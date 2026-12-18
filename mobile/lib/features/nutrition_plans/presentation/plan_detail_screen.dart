@@ -224,9 +224,11 @@ class _ConfirmedState extends ConsumerState<_Confirmed> {
     final t = AppLocalizations.of(context);
     setState(() => _exporting = true);
     try {
-      final fonts = await ref.read(reportFontsProvider)(t.localeName.startsWith('ar'));
+      // The printed plan is always Arabic, whatever the app language.
+      final ar = lookupAppLocalizations(const Locale('ar'));
+      final fonts = await ref.read(reportFontsProvider)(true);
       final logo = (await rootBundle.load('assets/brand/icon.png')).buffer.asUint8List();
-      final bytes = await buildPlanPdf(widget.plan, t, fonts, logo, DateTime.now());
+      final bytes = await buildPlanPdf(widget.plan, ar, fonts, logo, DateTime.now());
       await ref.read(reportSharerProvider)(bytes, 'nutrimate-plan.pdf');
     } catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(failureMessage(t, e))));
