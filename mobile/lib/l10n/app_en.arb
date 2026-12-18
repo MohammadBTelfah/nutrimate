@@ -1363,6 +1363,12 @@
       }
     }
   },
+  "generatingTitle": "Building your week…",
+  "generatingStep1": "Reading your dietitian's plan",
+  "generatingStep2": "Picking varied foods for the week",
+  "generatingStep3": "Balancing each day's calories",
+  "generatingStep4": "Checking your allergies",
+  "generatingStep5": "Arranging all 7 days",
   "generateCardTitle": "Couldn't see your dietitian?",
   "generateCardBody": "Get a 7-day plan like your last one, as a PDF too.",
   "errGenerationInProgress": "A plan is already being made, or one was just made. Check your plans list."

@@ -10,6 +10,7 @@ import 'package:nutrimate/features/profile/domain/health_profile.dart';
 
 import 'package:nutrimate/l10n/app_localizations.dart';
 import 'package:nutrimate/features/nutrition_plans/presentation/plan_widgets.dart';
+import 'package:nutrimate/features/nutrition_plans/presentation/plans_screen.dart';
 import 'app_test.dart' show tall;
 import 'fakes.dart';
 
@@ -405,4 +406,28 @@ testWidgets('plan flags: allergies stay open, other notes fold into one row', (t
   await tester.pumpAndSettle();
   expect(find.text('Breakfast: no time written'), findsOneWidget);
 });
+
+  testWidgets('generate card shows a spinner and steps while it works', (tester) async {
+    Widget card(bool on) => MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: GenerateCard(busy: on, generating: on, onGenerate: () {})),
+        );
+    await tester.pumpWidget(card(false));
+    expect(find.byKey(const Key('generateSpinner')), findsNothing);
+    expect(find.text("Couldn't see your dietitian?"), findsOneWidget);
+
+    await tester.pumpWidget(card(true));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const Key('generateSpinner')), findsOneWidget);
+    expect(find.text('Building your week…'), findsOneWidget);
+    expect(find.text("Reading your dietitian's plan"), findsOneWidget);
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Picking varied foods for the week'), findsOneWidget);
+
+    await tester.pumpWidget(card(false));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('generateSpinner')), findsNothing);
+  });
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -23,6 +25,7 @@ class PlansScreen extends ConsumerStatefulWidget {
 
 class _PlansScreenState extends ConsumerState<PlansScreen> {
   bool _uploading = false;
+  bool _generating = false;
 
   Future<void> _upload() async {
     final t = AppLocalizations.of(context);
@@ -109,7 +112,7 @@ class _PlansScreenState extends ConsumerState<PlansScreen> {
       ),
     );
     if (ok != true || !mounted) return;
-    setState(() => _uploading = true);
+    setState(() => _uploading = _generating = true);
     try {
       // The plan is written in Arabic, like the dietitian's.
       final id = await ref.read(plansRepositoryProvider).generate('ar');
@@ -118,40 +121,15 @@ class _PlansScreenState extends ConsumerState<PlansScreen> {
     } catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(failureMessage(t, e))));
     } finally {
-      if (mounted) setState(() => _uploading = false);
+      if (mounted) setState(() => _uploading = _generating = false);
     }
   }
 
   /// "Couldn't see your dietitian this week?" — the AI plan, one tap from the list.
-  Widget _generateCard(AppLocalizations t) => Card(
-        key: const Key('generateCard'),
-        color: AppColors.secondary,
-        margin: EdgeInsets.zero,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(20),
-          onTap: _uploading ? null : _generate,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(children: [
-              const IconBadge(Icons.auto_awesome_rounded, onDark: true),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(t.generateCardTitle, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppColors.cream50)),
-                  const SizedBox(height: 4),
-                  Text(t.generateCardBody, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.cream200)),
-                ]),
-              ),
-              const SizedBox(width: 8),
-              FilledButton(
-                key: const Key('generateCardGo'),
-                style: FilledButton.styleFrom(backgroundColor: AppColors.accent, minimumSize: const Size(0, 44)),
-                onPressed: _uploading ? null : _generate,
-                child: Text(t.generatePlanGo),
-              ),
-            ]),
-          ),
-        ),
+  Widget _generateCard(AppLocalizations t) => GenerateCard(
+        busy: _uploading,
+        generating: _generating,
+        onGenerate: _generate,
       );
 
   @override
@@ -231,6 +209,153 @@ class _PlansScreenState extends ConsumerState<PlansScreen> {
                   ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The AI-plan card. While a plan is being written it shows a spinner on the button,
+/// a pulsing sparkle, the step it's on, and a thin progress bar.
+class GenerateCard extends StatefulWidget {
+  const GenerateCard({super.key, required this.busy, required this.generating, required this.onGenerate});
+  final bool busy;
+  final bool generating;
+  final VoidCallback onGenerate;
+
+  @override
+  State<GenerateCard> createState() => _GenerateCardState();
+}
+
+class _GenerateCardState extends State<GenerateCard> with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+  Timer? _ticker;
+  int _step = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(GenerateCard old) {
+    super.didUpdateWidget(old);
+    if (old.generating != widget.generating) _sync();
+  }
+
+  void _sync() {
+    _ticker?.cancel();
+    _step = 0;
+    if (widget.generating) {
+      _pulse.repeat(reverse: true);
+      // The steps are a rough guide to what the server is doing, not live progress.
+      _ticker = Timer.periodic(const Duration(seconds: 4), (_) => setState(() => _step++));
+    } else {
+      _pulse.stop();
+      _pulse.value = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final calm = MediaQuery.of(context).disableAnimations;
+    final steps = [t.generatingStep1, t.generatingStep2, t.generatingStep3, t.generatingStep4, t.generatingStep5];
+    final on = widget.generating;
+    final body = on ? steps[_step % steps.length] : t.generateCardBody;
+    final fade = calm ? Duration.zero : const Duration(milliseconds: 350);
+
+    return Card(
+      key: const Key('generateCard'),
+      color: AppColors.secondary,
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: widget.busy ? null : widget.onGenerate,
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(children: [
+              AnimatedBuilder(
+                animation: _pulse,
+                builder: (_, child) => Transform.scale(
+                  scale: 1 + 0.12 * Curves.easeInOut.transform(_pulse.value),
+                  child: child,
+                ),
+                child: const IconBadge(Icons.auto_awesome_rounded, onDark: true),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  AnimatedSwitcher(
+                    duration: fade,
+                    child: Text(on ? t.generatingTitle : t.generateCardTitle,
+                        key: ValueKey(on), style: text.titleMedium?.copyWith(color: AppColors.cream50)),
+                  ),
+                  const SizedBox(height: 4),
+                  AnimatedSwitcher(
+                    duration: fade,
+                    transitionBuilder: (child, anim) => FadeTransition(
+                      opacity: anim,
+                      child: SlideTransition(
+                        position: Tween(begin: const Offset(0, 0.3), end: Offset.zero).animate(anim),
+                        child: child,
+                      ),
+                    ),
+                    child: Text(body,
+                        key: ValueKey(body), style: text.bodySmall?.copyWith(color: AppColors.cream200)),
+                  ),
+                ]),
+              ),
+              const SizedBox(width: 8),
+              FilledButton(
+                key: const Key('generateCardGo'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.accent,
+                  foregroundColor: AppColors.cream50,
+                  // Keep the button visible (not greyed out) while it works.
+                  disabledBackgroundColor: AppColors.accent.withValues(alpha: on ? 0.85 : 0.4),
+                  disabledForegroundColor: AppColors.cream50,
+                  minimumSize: const Size(0, 44),
+                ),
+                onPressed: widget.busy ? null : widget.onGenerate,
+                child: AnimatedSize(
+                  duration: fade,
+                  child: on
+                      ? Row(mainAxisSize: MainAxisSize.min, children: [
+                          const SizedBox.square(
+                            key: Key('generateSpinner'),
+                            dimension: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2.4, color: AppColors.cream50),
+                          ),
+                          const SizedBox(width: 10),
+                          Text(t.working),
+                        ])
+                      : Text(t.generatePlanGo),
+                ),
+              ),
+            ]),
+          ),
+          AnimatedOpacity(
+            opacity: on ? 1 : 0,
+            duration: fade,
+            child: LinearProgressIndicator(
+              minHeight: 3,
+              color: AppColors.accent,
+              backgroundColor: AppColors.cream50.withValues(alpha: 0.08),
+              value: on ? null : 0,
+            ),
+          ),
+        ]),
       ),
     );
   }

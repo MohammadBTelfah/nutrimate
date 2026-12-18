@@ -1268,6 +1268,12 @@
       }
     }
   },
+  "generatingTitle": "عم بجهّزلك الجدول…",
+  "generatingStep1": "بقرأ جدول أخصائيك",
+  "generatingStep2": "بختار أكلات منوّعة للأسبوع",
+  "generatingStep3": "بحسب سعرات كل يوم",
+  "generatingStep4": "بتأكد من الحساسية",
+  "generatingStep5": "برتّب الأيام السبعة",
   "generateCardTitle": "ما قدرت تروح عالأخصائي؟",
   "generateCardBody": "بعملك جدول 7 أيام زي جدولك الأخير، وبتقدر تنزّله PDF.",
   "errGenerationInProgress": "في جدول عم ينعمل أو لسا معمول قبل شوي. شوف قائمة خططك."
