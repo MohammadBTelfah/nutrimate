@@ -6,6 +6,38 @@ export const CALORIE_FLOOR = { male: 1500, female: 1200 } as const;
 /** A generated day whose total is further than this from the target gets a warning. */
 export const DAY_TOLERANCE = 0.15;
 
+/** How many recent AI plans the next one must differ from. */
+export const RECENT_PLANS_TO_AVOID = 3;
+const MAX_AVOID = 120;
+
+/** One angle per plan, so weeks differ even when the template stays the same. */
+export const VARIETY_FOCUSES = [
+  'Levantine home cooking (maqluba-style rice dishes, mujaddara, stuffed vegetables made lighter)',
+  'more fish and seafood',
+  'more legumes (lentils, chickpeas, beans, fava)',
+  'quick meals that take 15 minutes or less',
+  'oven and grill dishes, little oil',
+  'more vegetables and soups',
+  'Mediterranean (olive oil, salads, yoghurt, whole grains)',
+  'budget-friendly everyday foods',
+  'high-protein breakfasts and snacks',
+  'Gulf and Egyptian dishes made lighter',
+] as const;
+
+export function pickVarietyFocus(random: () => number = Math.random): string {
+  return VARIETY_FOCUSES[Math.floor(random() * VARIETY_FOCUSES.length) % VARIETY_FOCUSES.length];
+}
+
+/** Distinct food names from recent AI plans (newest first), capped. */
+export function recentDishes(plans: { meals?: { items?: { name?: string }[] }[] }[]): string[] {
+  const seen = new Set<string>();
+  for (const p of plans) for (const m of p.meals ?? []) for (const it of m.items ?? []) {
+    const n = it.name?.trim();
+    if (n && seen.size < MAX_AVOID) seen.add(n.slice(0, 60));
+  }
+  return [...seen];
+}
+
 export interface TemplateMeal {
   name: string;
   day: number | null;
@@ -43,6 +75,7 @@ export const PLAN_GENERATE_SYSTEM = `You write a 7-day meal plan for a meal-trac
 
 Rules:
 - If a template (the user's last plan from their dietitian) is given, follow it closely: the same meals, meal names and times, the same kinds of foods, portion style and units, and the same language. Vary the foods across the 7 days the way a dietitian would, using common Middle Eastern foods.
+- Variety: build the week around varietyFocus. recentDishesToAvoid lists foods from the user's last AI plans: use different main dishes, and keep staples (bread, milk, eggs, fruit, vegetables) only where the template needs them. The week must not read like a copy of a recent plan, and no two days in it may be identical.
 - Each day's total must be within about 5% of the daily calorie target given. Keep protein generous and meals balanced. No supplements, medications, fasting regimes or extreme restrictions.
 - Never include anything containing the user's allergies or intolerances. Respect dietary preferences and keep medical conditions in mind (e.g. less sugar for diabetes, less salt for hypertension); if unsure, choose the plainer option.
 - Return 7 days: set day (1–7) on every meal. For each meal give items with quantity and unit, and the meal's calories, protein, carbs and fat (your estimates). Put alternatives ("أو" / "or") and preparation in the item's notes.

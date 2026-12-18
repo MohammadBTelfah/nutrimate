@@ -18,7 +18,15 @@ import { UsersService } from '../users/users.service.js';
 import { WaterService } from '../water/water.service.js';
 import { AiQuotaService, type AiKind } from './ai-usage.js';
 import type { ChatDto, FoodSwapDto, GeneratePlanDto, InsightsDto, Lang } from './dto/assistant.dto.js';
-import { PLAN_GENERATE_SYSTEM, type TemplateMeal, finalizeGenerated, generationTarget } from './plan-generate.js';
+import {
+  PLAN_GENERATE_SYSTEM,
+  RECENT_PLANS_TO_AVOID,
+  type TemplateMeal,
+  finalizeGenerated,
+  generationTarget,
+  pickVarietyFocus,
+  recentDishes,
+} from './plan-generate.js';
 import { ExtractionSchema } from '../plans/extraction.schema.js';
 import { computeIssues, mealNutrients, sumNutrientsForDays } from '../plans/plan-rules.js';
 import { MAX_PLANS } from '../plans/plans.service.js';
@@ -125,7 +133,7 @@ ${JSON.stringify(todo)}` }], {
   private readonly generating = new Set<string>();
 
   private async runGeneratePlan(user: UserDocument, dto: GeneratePlanDto) {
-    const [profile, template, count] = await Promise.all([
+    const [profile, template, count, recent] = await Promise.all([
       this.profiles.findOne({ user: user._id }).lean().exec(),
       this.plans
         .findOne({ user: user._id, status: 'confirmed', generated: { $ne: true } })
@@ -133,6 +141,14 @@ ${JSON.stringify(todo)}` }], {
         .lean()
         .exec(),
       this.plans.countDocuments({ user: user._id }).exec(),
+      // The last AI plans, so the new one doesn't repeat them.
+      this.plans
+        .find({ user: user._id, generated: true })
+        .select('meals.items.name')
+        .sort({ createdAt: -1 })
+        .limit(RECENT_PLANS_TO_AVOID)
+        .lean()
+        .exec(),
     ]);
     if (!profile) throw new ConflictException({ code: 'PROFILE_REQUIRED' });
     if (count >= MAX_PLANS) throw new HttpException({ code: 'PLAN_LIMIT', limit: MAX_PLANS }, HttpStatus.TOO_MANY_REQUESTS);
@@ -157,6 +173,9 @@ ${JSON.stringify(todo)}` }], {
       intolerances: profile.intolerances,
       medicalConditions: profile.medicalConditions,
       template: templateMeals,
+      // Variety: a different angle each time, and the dishes of recent AI plans to move away from.
+      varietyFocus: pickVarietyFocus(),
+      recentDishesToAvoid: recentDishes(recent),
     };
     const raw = await this.withQuota(user._id, 'planGenerate', () =>
       this.ai.structured([{ type: 'text', text: `Request:\n${JSON.stringify(input)}\n\nWrite the plan in ${LANG_NAME[dto.lang]}.` }], {

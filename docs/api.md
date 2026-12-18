@@ -148,7 +148,7 @@ Plans: each meal includes `estimate` (`{calories, proteinG, carbsG, fatG}` or nu
 ## Food swap (AI)
 `POST /assistant/food-swap` `{food, amount?, unit?, lang}` → `{food, original: {calories, proteinG} | null, options: [{name, amount, unit, calories, proteinG, carbsG, fatG, note}]}` (≤3). AI estimates; avoids the profile's allergies and intolerances; nothing is saved. Quota `foodSwap` 20/day; 5/min.
 
-`POST /assistant/plans/generate` `{lang}` → 201 `{id, target, days}`. Writes a 7-day plan modeled on the last confirmed dietitian plan (same meals, times, calorie level; never below 1500 kcal male / 1200 female), avoiding allergies and intolerances. Saved as a confirmed, **inactive** plan with `generated: true`; every meal value goes in `estimate`, and days more than 15% off target get a `DAY_OFF_TARGET:<day>:<kcal>` warning. Sends no name, email or body measurements. 409 `PROFILE_REQUIRED`. Quota `planGenerate` 3/day; 2/min. Plan responses now include `generated`.
+`POST /assistant/plans/generate` `{lang}` → 201 `{id, target, days}`. Writes a 7-day plan modeled on the last confirmed dietitian plan (same meals, times, calorie level; never below 1500 kcal male / 1200 female), avoiding allergies and intolerances. Each plan gets a random variety focus and is told to move away from the dishes of the last 3 AI plans. Saved as a confirmed, **inactive** plan with `generated: true`; every meal value goes in `estimate`, and days more than 15% off target get a `DAY_OFF_TARGET:<day>:<kcal>` warning. Sends no name, email or body measurements. 409 `PROFILE_REQUIRED`. Quota `planGenerate` 3/day; 2/min. Plan responses now include `generated`.
 
 ## Progress photos
 | Method | Path | Notes |

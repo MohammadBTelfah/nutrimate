@@ -206,3 +206,17 @@ describe('plan generation guard', () => {
     expect(run).not.toHaveBeenCalled();
   });
 });
+
+describe('plan variety', () => {
+  it('picks a focus from the list and collects distinct recent dishes', async () => {
+    const { pickVarietyFocus, recentDishes, VARIETY_FOCUSES } = await import('./plan-generate.js');
+    expect(pickVarietyFocus(() => 0)).toBe(VARIETY_FOCUSES[0]);
+    expect(pickVarietyFocus(() => 0.999)).toBe(VARIETY_FOCUSES[VARIETY_FOCUSES.length - 1]);
+    const plans = [
+      { meals: [{ items: [{ name: 'فريكة بالدجاج' }, { name: ' لبنة ' }] }] },
+      { meals: [{ items: [{ name: 'لبنة' }, { name: 'سمك مشوي' }, {}] }] },
+    ];
+    expect(recentDishes(plans)).toEqual(['فريكة بالدجاج', 'لبنة', 'سمك مشوي']);
+    expect(recentDishes([])).toEqual([]);
+  });
+});
