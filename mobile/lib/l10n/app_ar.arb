@@ -1,0 +1,1267 @@
+{
+  "@@locale": "ar",
+  "appTitle": "نيوتري ميت",
+  "tagline": "رفيقك الشخصي للتغذية",
+  "switchLanguage": "English",
+  "retry": "إعادة المحاولة",
+  "signOut": "تسجيل الخروج",
+  "cancel": "إلغاء",
+  "save": "حفظ",
+  "next": "التالي",
+  "back": "رجوع",
+  "ok": "حسنًا",
+  "loginTitle": "أهلًا بعودتك",
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "confirmPassword": "تأكيد كلمة المرور",
+  "signIn": "تسجيل الدخول",
+  "noAccount": "ليس لديك حساب؟",
+  "createAccount": "إنشاء حساب",
+  "forgotPassword": "نسيت كلمة المرور؟",
+  "haveAccount": "لديك حساب بالفعل؟",
+  "signupTitle": "أنشئ حسابك",
+  "signUp": "إنشاء الحساب",
+  "passwordRules": "8 أحرف على الأقل، تحتوي على حروف وأرقام.",
+  "checkEmailTitle": "تحقق من بريدك",
+  "checkEmailBody": "أرسلنا رابط تأكيد إلى بريدك الإلكتروني. افتحه على هذا الهاتف لتفعيل حسابك.",
+  "forgotTitle": "استعادة كلمة المرور",
+  "forgotBody": "أدخل بريدك الإلكتروني وسنرسل لك رابطًا لتعيين كلمة مرور جديدة.",
+  "sendResetLink": "إرسال الرابط",
+  "resetLinkSent": "إذا كان هناك حساب بهذا البريد، فقد أُرسل رابط الاستعادة.",
+  "resetTitle": "تعيين كلمة مرور جديدة",
+  "newPassword": "كلمة المرور الجديدة",
+  "updatePassword": "تحديث كلمة المرور",
+  "errRequired": "هذا الحقل مطلوب",
+  "errEmail": "أدخل بريدًا إلكترونيًا صحيحًا",
+  "errPasswordShort": "استخدم 8 أحرف على الأقل",
+  "errPasswordWeak": "يجب أن تحتوي على حروف وأرقام",
+  "errPasswordMismatch": "كلمتا المرور غير متطابقتين",
+  "errInvalidNumber": "أدخل رقمًا صحيحًا",
+  "errNumberRange": "يجب أن تكون القيمة بين {min} و{max}",
+  "@errNumberRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "errAgeRange": "يجب أن يكون العمر بين 16 و100 سنة",
+  "errInvalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+  "errEmailNotConfirmed": "يرجى تأكيد بريدك الإلكتروني أولًا",
+  "errEmailTaken": "يوجد حساب مسجّل بهذا البريد",
+  "errWeakPassword": "كلمة المرور ضعيفة جدًا",
+  "errRateLimited": "محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا.",
+  "errNetwork": "لا يوجد اتصال. تحقق من الإنترنت وحاول مجددًا.",
+  "errSessionExpired": "انتهت جلستك. سجّل الدخول مرة أخرى.",
+  "errValidation": "بعض المعلومات غير صحيحة. يرجى مراجعتها.",
+  "errServer": "حدث خطأ من جهتنا. حاول مجددًا.",
+  "errUnknown": "حدث خطأ ما. حاول مجددًا.",
+  "loadingProfile": "جارٍ تحميل ملفك…",
+  "profileLoadFailed": "تعذّر تحميل ملفك الصحي.",
+  "onboardingTitle": "ملفك الصحي",
+  "editProfile": "تعديل الملف",
+  "stepPersonal": "عنك",
+  "stepNutrition": "التغذية",
+  "stepRoutine": "روتينك اليومي",
+  "fullName": "الاسم الكامل",
+  "dateOfBirth": "تاريخ الميلاد",
+  "selectDate": "اختر التاريخ",
+  "gender": "الجنس",
+  "genderHint": "يُستخدم فقط في معادلات السعرات",
+  "genderMale": "ذكر",
+  "genderFemale": "أنثى",
+  "heightCm": "الطول (سم)",
+  "weightKg": "الوزن الحالي (كغ)",
+  "targetWeightKg": "الوزن المستهدف (كغ)",
+  "activityLevel": "مستوى النشاط",
+  "activitySedentary": "خامل — رياضة قليلة أو معدومة",
+  "activityLight": "خفيف — 1–3 أيام أسبوعيًا",
+  "activityModerate": "متوسط — 3–5 أيام أسبوعيًا",
+  "activityActive": "نشِط — 6–7 أيام أسبوعيًا",
+  "activityVeryActive": "نشِط جدًا — عمل بدني أو تمرين مرتين يوميًا",
+  "goal": "الهدف الأساسي",
+  "goalLose": "خسارة الوزن",
+  "goalMaintain": "المحافظة",
+  "goalGain": "زيادة الوزن",
+  "dietaryPreferences": "التفضيلات الغذائية",
+  "allergies": "الحساسية الغذائية",
+  "intolerances": "عدم تحمّل أطعمة",
+  "medicalConditions": "حالات صحية",
+  "optional": "اختياري",
+  "addItemHint": "اكتب ثم اضغط إضافة",
+  "add": "إضافة",
+  "removeItem": "إزالة {item}",
+  "@removeItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepTime": "وقت النوم المعتاد",
+  "wakeTime": "وقت الاستيقاظ المعتاد",
+  "selectTime": "اختر الوقت",
+  "finish": "إنهاء",
+  "medicalNote": "إذا كانت لديك حالة صحية، اتبع إرشادات طبيبك أو أخصائي التغذية.",
+  "estimatesDisclaimer": "هذه الأرقام تقديرات من معادلات معيارية (ميفلين-سانت جيور) وليست تشخيصًا طبيًا. خطة أخصائي التغذية تأتي أولًا دائمًا.",
+  "helloName": "مرحبًا، {name}",
+  "@helloName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "yourEstimates": "تقديراتك",
+  "currentWeight": "الوزن الحالي",
+  "targetWeight": "الوزن المستهدف",
+  "bmi": "مؤشر كتلة الجسم",
+  "bmiUnderweight": "نقص في الوزن",
+  "bmiNormal": "طبيعي",
+  "bmiOverweight": "زيادة في الوزن",
+  "bmiObese": "سمنة",
+  "bmr": "الطاقة أثناء الراحة (BMR)",
+  "tdee": "الاستهلاك اليومي (TDEE)",
+  "calorieTarget": "السعرات اليومية المقترحة",
+  "macros": "المغذيات الكبرى المقترحة",
+  "protein": "بروتين",
+  "carbs": "كربوهيدرات",
+  "fat": "دهون",
+  "kcalValue": "{value} سعرة",
+  "@kcalValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gramsValue": "{value} غ",
+  "@gramsValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "kgValue": "{value} كغ",
+  "@kgValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "estimateBadge": "تقدير",
+  "myPlans": "خططي الغذائية",
+  "todaySchedule": "وجبات اليوم",
+  "plansTitle": "الخطط الغذائية",
+  "uploadPlan": "رفع خطة",
+  "uploadFromCamera": "التقاط صورة",
+  "uploadFromGallery": "اختيار صورة",
+  "uploadFromFile": "اختيار ملف PDF أو صورة",
+  "uploading": "جارٍ الرفع…",
+  "noPlansYet": "لا توجد خطط بعد. ارفع الخطة التي أعطاك إياها أخصائي التغذية للبدء.",
+  "activeBadge": "فعّالة",
+  "statusExtracting": "جارٍ القراءة…",
+  "statusReview": "بحاجة لمراجعة",
+  "statusConfirmed": "مؤكدة",
+  "statusFailed": "تعذّرت القراءة",
+  "untitledPlan": "خطة بدون اسم",
+  "mealCount": "{count, plural, =0{لا وجبات} =1{وجبة واحدة} =2{وجبتان} few{{count} وجبات} other{{count} وجبة}}",
+  "comparePlans": "مقارنة الخطط",
+  "extractingTitle": "نقرأ خطتك…",
+  "extractingBody": "يستغرق ذلك عادةً أقل من دقيقة. يمكنك مغادرة هذه الشاشة وسنكمل العمل.",
+  "failedTitle": "لم نتمكن من قراءة هذه الخطة",
+  "deletePlan": "حذف الخطة",
+  "deleteConfirm": "حذف هذه الخطة؟ لا يمكن التراجع عن ذلك.",
+  "delete": "حذف",
+  "setActive": "تعيينها كخطة فعّالة",
+  "activePlan": "الخطة الفعّالة",
+  "reviewTitle": "راجع خطتك",
+  "reviewIntro": "قرأ الذكاء الاصطناعي هذه البيانات من ملفك وقد يخطئ. قارنها بخطة أخصائي التغذية وصحّح أي اختلاف. لن يُحفظ شيء قبل التأكيد.",
+  "planName": "اسم الخطة",
+  "mealName": "اسم الوجبة",
+  "mealTime": "الوقت",
+  "noTime": "بدون وقت",
+  "foodName": "الصنف",
+  "quantity": "الكمية",
+  "unit": "الوحدة",
+  "notes": "ملاحظات",
+  "instructions": "تعليمات",
+  "calories": "السعرات",
+  "addFood": "إضافة صنف",
+  "addMeal": "إضافة وجبة",
+  "removeMeal": "حذف الوجبة",
+  "clearTime": "مسح الوقت",
+  "activateAfterSave": "اشتغل عليها من اليوم (الخطة الحالية بتسكّر)",
+  "confirmPlan": "تأكيد وحفظ",
+  "aiWarningsTitle": "ملاحظات القارئ الآلي",
+  "issuesTitle": "يرجى التحقق",
+  "issuesNote": "هذه تنبيهات فقط. تُحفظ خطتك كما كُتبت تمامًا. اسأل أخصائي التغذية إن بدا شيء غير صحيح.",
+  "dailyTotalsStated": "المجموع اليومي (كما ورد في الخطة)",
+  "mealsTotal": "مجموع الوجبات",
+  "originalFile": "الملف الأصلي",
+  "issueMissingTime": "{meal}: لا يوجد وقت مكتوب",
+  "issueMissingQuantity": "{meal}: \"{food}\" بدون كمية",
+  "issueMacroMismatch": "{meal}: مجموع المغذيات يقارب {computed} سعرة، لكن المكتوب {stated} سعرة",
+  "issueDailyMismatch": "مجموع الوجبات {sum} سعرة، لكن المجموع اليومي المكتوب {stated} سعرة",
+  "issueAllergy": "{meal}: \"{food}\" قد يحتوي على {allergen} وهو ضمن قائمة حساسيتك",
+  "issueNoMeals": "لم يتم العثور على وجبات",
+  "errUnsupportedFile": "الملفات المدعومة فقط: PDF وJPG وPNG.",
+  "errFileTooLarge": "الملف كبير جدًا. يجب أن تكون الصور أقل من 5 ميغابايت وملفات PDF أقل من 10 ميغابايت.",
+  "errUploadLimit": "وصلت إلى حد الرفع لهذا اليوم. حاول غدًا.",
+  "errExtractionInProgress": "ما زلنا نقرأ خطة أخرى. انتظر حتى تنتهي.",
+  "errPlansUnavailable": "قراءة الخطط غير متاحة حاليًا. حاول لاحقًا.",
+  "errPlanActive": "لا يمكن حذف خطتك الفعّالة. اختر خطة فعّالة أخرى أولًا.",
+  "failNotAPlan": "لا يبدو أن هذا الملف خطة غذائية.",
+  "failUnreadable": "تعذّر فتح الملف. جرّب صورة أوضح أو ملف PDF آخر.",
+  "failTemporary": "كان القارئ مشغولًا أو انقطع. حاول مرة أخرى.",
+  "failGeneric": "حدث خطأ أثناء قراءة الخطة.",
+  "scheduleTitle": "وجبات اليوم",
+  "noActivePlan": "ليس لديك خطة فعّالة بعد.",
+  "goToPlans": "الذهاب إلى خططي",
+  "changeTime": "تغيير الوقت",
+  "resetTime": "استخدام وقت الخطة",
+  "customTimeBadge": "وقتك",
+  "planTimeLabel": "وقت الخطة: {time}",
+  "compareTitle": "مقارنة الخطط",
+  "planA": "الخطة الأولى",
+  "planB": "الخطة الثانية",
+  "needTwoPlans": "تحتاج إلى خطتين مؤكدتين على الأقل للمقارنة.",
+  "difference": "الفرق",
+  "notStated": "—",
+  "mealsLabel": "الوجبات",
+  "manualEntry": "إدخال يدوي",
+  "addPlan": "إضافة خطة",
+  "manualIntro": "اكتب الخطة كما كتبها أخصائي التغذية تمامًا. اترك أي شيء غير مكتوب فارغًا.",
+  "mWeight": "الوزن",
+  "mBodyFatPercent": "نسبة الدهون",
+  "mBodyFatMass": "كتلة الدهون",
+  "mSkeletalMuscleMass": "الكتلة العضلية الهيكلية",
+  "mTotalMuscleMass": "الكتلة العضلية الكلية",
+  "mFatFreeMass": "الكتلة الخالية من الدهون",
+  "mBmi": "مؤشر كتلة الجسم",
+  "mVisceralFatLevel": "مستوى الدهون الحشوية",
+  "mTotalBodyWater": "ماء الجسم الكلي",
+  "mBmr": "معدل الأيض الأساسي",
+  "mWaist": "محيط الخصر",
+  "mHip": "محيط الورك",
+  "mWaistHipRatio": "نسبة الخصر للورك",
+  "mProtein": "البروتين",
+  "mMinerals": "المعادن",
+  "mOther": "قياس آخر",
+  "unitKg": "كغ",
+  "unitCm": "سم",
+  "unitL": "لتر",
+  "unitKcal": "سعرة",
+  "unitBmi": "كغ/م²",
+  "noVisitDate": "بدون تاريخ زيارة",
+  "changeSame": "لم يتغير {metric} المسجَّل.",
+  "@changeSame": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      }
+    }
+  },
+  "changeUp": "زاد {metric} المسجَّل بمقدار {amount}.",
+  "@changeUp": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "changeDown": "نقص {metric} المسجَّل بمقدار {amount}.",
+  "@changeDown": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "changesSummary": "ما الذي تغيّر",
+  "changesCaveat": "هذه هي الأرقام المسجّلة فقط. القراءات قد تختلف حسب شرب الماء والأكل ووقت القياس والجهاز، لذلك التغيّر وحده لا يثبت خسارة أو زيادة دهون أو عضلات.",
+  "metricLabel": "القياس",
+  "metricNameLabel": "اسم القياس",
+  "valueLabel": "القيمة",
+  "removeMeasurement": "حذف القياس",
+  "addMeasurement": "إضافة قياس",
+  "errVisitDate": "اختر تاريخ الزيارة",
+  "errDuplicateMetric": "كل قياس يُضاف مرة واحدة فقط",
+  "errNoMeasurements": "أضف قياسًا واحدًا على الأقل",
+  "visitDateLabel": "تاريخ الزيارة",
+  "deviceLabel": "الجهاز (اختياري)",
+  "saveReport": "تأكيد وحفظ",
+  "viewOriginal": "عرض التقرير الأصلي",
+  "deleteReportConfirm": "حذف هذه الزيارة؟ لا يمكن التراجع.",
+  "reviewReportTitle": "مراجعة القياسات",
+  "bodyTitle": "تحليل الجسم",
+  "readingReport": "جاري قراءة التقرير…",
+  "reportFailedTitle": "ما قدرنا نقرأ هذا التقرير",
+  "reviewReportIntro": "قارن كل قيمة مع التقرير الأصلي وصحّح أي خطأ. لن يُحفظ شيء قبل التأكيد.",
+  "correctionsTitle": "تصحيحاتك",
+  "failNotAReport": "هذا الملف لا يبدو تقرير تحليل جسم.",
+  "failNoMeasurements": "ما قدرنا نقرأ أي قياس من التقرير. تقدر تدخلها يدويًا.",
+  "warnOutOfRange": "{metric}: القيمة المقروءة غير منطقية وتم استبعادها.",
+  "@warnOutOfRange": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      }
+    }
+  },
+  "warnUnit": "{metric}: ما قدرنا نحوّل الوحدة وتم استبعاد القيمة.",
+  "@warnUnit": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      }
+    }
+  },
+  "manualMeasurements": "إدخال القياسات",
+  "manualReportIntro": "اكتب قياسات زيارتك. أضف فقط ما تم قياسه فعلًا.",
+  "chartNeedsTwo": "احفظ زيارتين على الأقل لتظهر رسمة التقدّم.",
+  "compareVisits": "مقارنة الزيارات",
+  "addReport": "إضافة زيارة",
+  "noReportsYet": "لا توجد زيارات بعد. أضف تقرير تحليل الجسم بعد كل زيارة لأخصائي التغذية.",
+  "compareNeedsTwo": "تحتاج زيارتين محفوظتين على الأقل للمقارنة.",
+  "visitA": "زيارة",
+  "visitB": "مقارنة مع",
+  "sameVisit": "اختر زيارتين مختلفتين.",
+  "openBody": "تحليل الجسم",
+  "unitG": "غ",
+  "unitMl": "مل",
+  "unitPiece": "حبة",
+  "unitTbsp": "ملعقة كبيرة",
+  "unitTsp": "ملعقة صغيرة",
+  "unitCup": "كوب",
+  "unitSlice": "شريحة",
+  "unitServing": "حصة",
+  "unitKcalShort": "سعرة",
+  "basisVerified": "من قاعدة الأطعمة (موثّق)",
+  "basisDatabase": "من قاعدة الأطعمة (غير موثّق)",
+  "basisCustom": "طعامك المخصّص",
+  "basisPlan": "كما هو مكتوب في خطتك",
+  "basisEstimate": "تقدير",
+  "basisUser": "أدخلتها أنت",
+  "sourceUser": "أدخلتها أنت",
+  "incompleteTotals": "عدد العناصر بدون قيم كاملة: {count}، لذلك المجموع الحقيقي قد يكون أعلى.",
+  "@incompleteTotals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statusEaten": "تم الأكل",
+  "statusSkipped": "تم التخطي",
+  "statusLater": "سجّل لاحقًا",
+  "findFood": "ابحث عن طعام",
+  "searchFoodHint": "ابحث بالعربي أو الإنجليزي",
+  "addCustomFood": "أضف طعامًا خاصًا بي",
+  "noFoodsFound": "لا توجد نتائج. أضف طعامك أو اكتبه يدويًا.",
+  "perServing": "لكل {amount} {unit}",
+  "@perServing": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "verified": "موثّق",
+  "unverified": "غير موثّق",
+  "amountLabel": "الكمية",
+  "unverifiedNote": "هذه القيم غير موثّقة. راجع الملصق الغذائي إن أمكن.",
+  "caloriesOptional": "السعرات (اختياري)",
+  "proteinG": "بروتين غ",
+  "carbsG": "كربوهيدرات غ",
+  "fatG": "دهون غ",
+  "servingLabel": "الحصة",
+  "sourceOptional": "المصدر (اختياري)",
+  "sourceHint": "مثل: الملصق الغذائي",
+  "typeItIn": "اكتبه يدويًا",
+  "noSavedMeals": "لا توجد وجبات محفوظة. فعّل \"احفظ هذه الأطعمة كوجبة\" عند التسجيل.",
+  "errNoItems": "أضف طعامًا واحدًا على الأقل",
+  "logMeal": "سجّل وجبة",
+  "timeLabel": "الوقت",
+  "whatYouAte": "ماذا أكلت",
+  "mySavedMeals": "وجباتي المحفوظة",
+  "mealTotal": "مجموع الوجبة",
+  "saveAsMeal": "احفظ هذه الأطعمة كوجبة",
+  "savedMealName": "اسم الوجبة المحفوظة",
+  "recordNow": "سجّل الآن",
+  "undo": "تراجع",
+  "ateAsPlanned": "أكلتها كما في الخطة",
+  "logWhatIAte": "سجّل ما أكلت",
+  "recordLater": "سجّل لاحقًا",
+  "skipMeal": "تخطّي",
+  "eatenToday": "ما أكلته اليوم",
+  "extraMeals": "وجبات أخرى",
+  "waterTitle": "الماء",
+  "mlValue": "{value} مل",
+  "@mlValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "noWaterGoal": "لا يوجد هدف يومي",
+  "waterGoalOf": "هدفك: {value} مل",
+  "@waterGoalOf": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "setWaterGoal": "حدّد هدفًا",
+  "changeGoal": "غيّر الهدف",
+  "clearGoal": "احذف الهدف",
+  "customAmount": "كمية أخرى",
+  "todayEntries": "اليوم",
+  "history": "السجل",
+  "days7": "7 أيام",
+  "days30": "30 يوم",
+  "days90": "90 يوم",
+  "consumedValue": "أكلت {value}",
+  "@consumedValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingValue": "متبقّي {value}",
+  "@remainingValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "overValue": "تجاوزت بـ {value}",
+  "@overValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "plannedToday": "خطتك لليوم: {value} (مخطّط، ليس مأكولًا)",
+  "@plannedToday": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "mealsDone": "الوجبات المأكولة",
+  "upcomingMeal": "الوجبة القادمة",
+  "weightFromReport": "الوزن (آخر تقرير)",
+  "latestBody": "آخر تحليل جسم",
+  "dailySummary": "اليوم حتى الآن",
+  "summaryNothingYet": "لم تسجّل شيئًا اليوم بعد.",
+  "summaryMeals": "وجبات مسجّلة كمأكولة: {eaten}، متخطّاة: {skipped}.",
+  "@summaryMeals": {
+    "placeholders": {
+      "eaten": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryLater": "وجبات بانتظار التسجيل: {count}.",
+  "@summaryLater": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryUnder": "متبقّي {value} من هدفك التقديري.",
+  "@summaryUnder": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryOver": "أعلى من هدفك التقديري بـ {value}.",
+  "@summaryOver": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryWaterGoal": "وصلت لهدف الماء.",
+  "errInvalidDate": "هذا التاريخ غير مسموح.",
+  "errPlanMealGone": "هذه الوجبة لم تعد في خطتك الفعّالة.",
+  "mChest": "محيط الصدر",
+  "mArm": "محيط الذراع",
+  "mThigh": "محيط الفخذ",
+  "srcHome": "المنزل",
+  "srcClinic": "العيادة",
+  "srcGym": "النادي",
+  "srcReport": "تقرير تحليل الجسم",
+  "srcOther": "أخرى",
+  "progressTitle": "الوزن والقياسات",
+  "addEntry": "إضافة قياس",
+  "allTime": "الكل",
+  "deleteEntryConfirm": "حذف هذا القياس؟",
+  "noEntriesYet": "لا توجد قياسات في هذه الفترة. اضغط \"إضافة قياس\".",
+  "reportOnlyMetric": "هذا القياس يأتي من تقارير تحليل الجسم. أضف زيارة ليظهر هنا.",
+  "entries": "القياسات",
+  "towardTarget": "التقدّم نحو وزنك المستهدف",
+  "progressLine": "البداية {start} ← الآن {current} · الهدف {target}",
+  "@progressLine": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "targetReached": "وصلت لوزنك المستهدف.",
+  "toGo": "باقي {amount} (قطعت {percent}% من الطريق).",
+  "@toGo": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "awayFromTarget": "أبعد عن الهدف بـ {amount} مقارنة ببداية هذه الفترة.",
+  "@awayFromTarget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unitLb": "باوند",
+  "unitIn": "إنش",
+  "measuredAt": "مكان القياس",
+  "noteOptional": "ملاحظة (اختياري)",
+  "weightFromEntry": "الوزن (آخر قياس)",
+  "openProgress": "الوزن والقياسات",
+  "errUnitMismatch": "هذه الوحدة لا تناسب هذا القياس.",
+  "errOutOfRange": "هذه القيمة خارج النطاق الممكن.",
+  "navHome": "الرئيسية",
+  "navMeals": "الوجبات",
+  "navProgress": "التقدّم",
+  "menu": "القائمة",
+  "macrosTitle": "العناصر الغذائية اليوم",
+  "leftLabel": "سعرة متبقية",
+  "overLabel": "سعرة زيادة",
+  "reminderMealTitle": "حان وقت {meal}",
+  "@reminderMealTitle": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderMealBody": "{time} · افتح التطبيق لتسجيل ما أكلت.",
+  "@reminderMealBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderWaterTitle": "وقت شرب الماء",
+  "reminderWaterBody": "اشرب كوب ماء وسجّله في التطبيق.",
+  "reminderLaterTitle": "تذكير: {meal}",
+  "@reminderLaterTitle": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderLaterBody": "طلبت تذكيرك بهذه الوجبة.",
+  "channelMeals": "تذكير الوجبات",
+  "channelWater": "تذكير شرب الماء",
+  "remindersTitle": "التذكيرات",
+  "notifOff": "الإشعارات متوقفة لهذا التطبيق. اسمح بها لتصلك التذكيرات.",
+  "allowNotifications": "السماح بالإشعارات",
+  "notifDenied": "الإشعارات غير مسموحة. يمكنك تفعيلها من إعدادات الهاتف.",
+  "mealRemindersTitle": "تذكير الوجبات",
+  "mealRemindersNote": "تستخدم أوقات خطتك الفعّالة، بما فيها الأوقات التي عدّلتها. الوجبة التي سجّلتها اليوم لا يصلك تذكير بها.",
+  "noPlanForReminders": "لا توجد خطة فعّالة بعد، لذلك لا توجد أوقات وجبات للتذكير بها.",
+  "remindWhen": "متى",
+  "atMealTime": "في وقت الوجبة",
+  "minutesBefore": "قبل {n} دقيقة",
+  "@minutesBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "waterRemindersTitle": "تذكير شرب الماء",
+  "waterRemindersNote": "تتوقف لبقية اليوم عندما تصل لهدفك من الماء.",
+  "fromLabel": "من",
+  "toLabel": "إلى",
+  "everyLabel": "كل",
+  "minutesShort": "{n} دقيقة",
+  "@minutesShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "waterRangeInvalid": "وقت النهاية قبل وقت البداية، لذلك لن تصلك تذكيرات الماء.",
+  "quietHoursTitle": "ساعات الهدوء",
+  "quietHoursNote": "لا تصلك تذكيرات خلال هذه الساعات.",
+  "remindersFooter": "تُضبط التذكيرات على هذا الهاتف للأيام السبعة القادمة، وتتجدّد كل مرة تفتح فيها التطبيق. قد يؤخّرها أندرويد بضع دقائق لتوفير البطارية.",
+  "remindMeLater": "ذكّرني لاحقًا",
+  "remindIn": "ذكّرني بعد",
+  "remindSet": "سيصلك تذكير الساعة {time}.",
+  "@remindSet": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayN": "اليوم {n}",
+  "@dayN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "everyDay": "كل يوم",
+  "planDayOf": "اليوم {day} من {total}",
+  "@planDayOf": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "changeDay": "تغيير اليوم",
+  "whichDayToday": "أي يوم من الخطة اليوم؟",
+  "dayLabel": "اليوم",
+  "timeAllDays": "انضبط وقت {meal} لكل أيام الخطة.",
+  "@timeAllDays": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "compareDayNote": "الخطط الأسبوعية تُقارن باليوم الأول.",
+  "planDays": "{n} أيام",
+  "@planDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayPrefix": "اليوم {n}: {text}",
+  "@dayPrefix": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "mInbodyScore": "نتيجة InBody",
+  "mSmi": "مؤشر العضل الهيكلي (SMI)",
+  "mObesityDegree": "درجة السمنة",
+  "mRecommendedCalories": "السعرات الموصى بها",
+  "mTargetWeight": "الوزن المستهدف",
+  "mWeightControl": "التحكم بالوزن",
+  "mFatControl": "التحكم بالدهون",
+  "mMuscleControl": "التحكم بالعضل",
+  "partRightArm": "اليد اليمنى",
+  "partLeftArm": "اليد اليسرى",
+  "partTrunk": "الجذع",
+  "partRightLeg": "الرجل اليمنى",
+  "partLeftLeg": "الرجل اليسرى",
+  "segLean": "{part} · الكتلة العضلية",
+  "@segLean": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "segLeanPct": "{part} · نسبة العضل",
+  "@segLeanPct": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "segFat": "{part} · الدهون",
+  "@segFat": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "segFatPct": "{part} · نسبة الدهون",
+  "@segFatPct": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "segmentalLeanTitle": "تحليل العضل حسب أجزاء الجسم",
+  "segmentalFatTitle": "تحليل الدهون حسب أجزاء الجسم",
+  "segPctNote": "النسبة مقارنة بالمثالي اللي حدده الجهاز إلك.",
+  "weightControlTitle": "التحكم بالوزن",
+  "controlNote": "زي ما طبعها الجهاز: − يعني تنزيل، + يعني زيادة.",
+  "rangeUnder": "أقل من الطبيعي",
+  "rangeNormal": "ضمن الطبيعي",
+  "rangeOver": "أعلى من الطبيعي",
+  "normalRange": "المدى الطبيعي {low}–{high}",
+  "@normalRange": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreOutOf": "{score}/100",
+  "@scoreOutOf": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "measurementsTitle": "القياسات",
+  "fromPhoto": "من صورة",
+  "takePhoto": "صوّر الصحن",
+  "chooseFromGallery": "اختار من المعرض",
+  "analyzingPhoto": "عم نقدّر…",
+  "photoReviewTitle": "شو شايفين بالصورة",
+  "photoEstimateNote": "هاي تقديرات تقريبية من صورة، مش أرقام دقيقة. شيل الصح عن أي صنف غلط، وبعد ما تضيفهم بتقدر تكبس على أي صنف وتعدّل اسمه أو أرقامه.",
+  "photoNotFood": "الصورة ما بيّن فيها أكل أو شرب.",
+  "addSelected": "أضف المختار",
+  "confidenceLow": "ثقة منخفضة",
+  "confidenceMedium": "ثقة متوسطة",
+  "confidenceHigh": "ثقة عالية",
+  "gramsApprox": "~{grams} غم",
+  "@gramsApprox": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "editItem": "تعديل الصنف",
+  "errAiDailyLimit": "وصلت للحد اليومي لهالميزة. جرّب بكرا.",
+  "errAiTemporary": "الذكاء الاصطناعي ما قدر يرد هلأ. جرّب كمان شوي.",
+  "assistantTitle": "المساعد الغذائي",
+  "assistantIntro": "اسأل عن خطتك أو وجبات اليوم أو المي. الأجوبة بتعتمد على بياناتك بالتطبيق. هاد مش نصيحة طبية؛ للأسئلة الطبية اسأل أخصائي التغذية أو الدكتور.",
+  "assistantNotSaved": "المحادثة ما بتنحفظ.",
+  "askHint": "اكتب سؤالك…",
+  "send": "إرسال",
+  "suggest1": "شو ضايلي آكل اليوم؟",
+  "suggest2": "شو فطور بكرا؟",
+  "suggest3": "أعطيني نصيحة عشان أشرب مي أكثر",
+  "thinking": "عم يفكر…",
+  "weeklyTitle": "ملخص الأسبوع",
+  "weeklyIntro": "ملخص قصير لآخر ٧ أيام، بيكتبه الذكاء الاصطناعي من سجلاتك. الأرقام بيحسبها التطبيق، مش تخمين.",
+  "makeSummary": "اكتبلي الملخص",
+  "noWeekRecords": "ما في شي مسجّل بآخر ٧ أيام، فما في شي نلخصه.",
+  "weekNumbers": "أرقام الأسبوع",
+  "weekRange": "الأيام",
+  "statPlannedEaten": "وجبات الخطة اللي أكلتها",
+  "statSkipped": "وجبات الخطة اللي تركتها",
+  "statExtra": "وجبات إضافية",
+  "statAvgKcal": "معدل السعرات المسجّلة",
+  "statWaterDays": "أيام وصلت فيها هدف المي",
+  "statWeight": "الوزن",
+  "statOf": "{a} من {b}",
+  "@statOf": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "statMissingKcal": "{n} أصناف بدون سعرات، فالمعدل الحقيقي أعلى.",
+  "@statMissingKcal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "winsTitle": "شو كان منيح",
+  "focusTitle": "ركّز عليه الأسبوع الجاي",
+  "tipTitle": "نصيحة",
+  "aiWrittenNote": "مكتوب بالذكاء الاصطناعي من أرقامك. مش نصيحة طبية.",
+  "fastingTitle": "مؤقت الصيام",
+  "chooseFast": "اختار نوع الصيام",
+  "fastSplit": "{fast}:{eat}",
+  "@fastSplit": {
+    "placeholders": {
+      "fast": {
+        "type": "int"
+      },
+      "eat": {
+        "type": "int"
+      }
+    }
+  },
+  "fastStartsNow": "بيبلّش هلأ",
+  "fastStartedAt": "بلّشت الساعة {time}",
+  "@fastStartedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fastStartedEarlierHint": "صايم من قبل؟ اكبس وحدد إيمتى بلّشت.",
+  "startFast": "ابدأ الصيام",
+  "fastElapsed": "صايم من",
+  "fastRemaining": "ضايل {time}",
+  "@fastRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fastGoalReached": "وصلت هدفك",
+  "fastEndsAt": "الهدف الساعة {time}",
+  "@fastEndsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "endFast": "إنهاء الصيام",
+  "endFastQ": "بدك تنهي الصيام؟",
+  "endFastBody": "صمت {time}.",
+  "@endFastBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fastHistory": "آخر مرات الصيام",
+  "fastHistoryLine": "{h} ساعة و{m} دقيقة من {target} ساعة",
+  "@fastHistoryLine": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "fastDoneTitle": "وصلت هدف الصيام",
+  "fastDoneBody": "خلصت {hours} ساعة. أنهِ الصيام بالتطبيق لما تاكل.",
+  "@fastDoneBody": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "fastingNote": "إذا عندك حالة صحية أو حامل أو بتاخذ أدوية، استشير الدكتور أو أخصائي التغذية قبل الصيام.",
+  "errFastRunning": "في صيام شغّال أصلًا.",
+  "errFastStart": "وقت البداية مش صحيح (لحد ٤٨ ساعة لورا).",
+  "planEndedOn": "انتهت {date}",
+  "@planEndedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "changeSinceVisit": "التغيير من فحص {date}",
+  "@changeSinceVisit": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "daysBetween": "بين الفحصين {days} يوم.",
+  "@daysBetween": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "explainTitle": "شو معنى نتيجتك",
+  "whatChanged": "شو تغيّر",
+  "whatItMeans": "شو معنى الأرقام",
+  "explaining": "عم نشرحلك النتيجة…",
+  "explainHint": "خذ شرح بسيط لهالفحص، بيكتبه الذكاء الاصطناعي من أرقامك.",
+  "explainButton": "اشرحلي النتيجة",
+  "weightUpdated": "وزنك صار {weight} (وبينحسب فيه تقدير سعراتك).",
+  "@weightUpdated": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "appTagline": "خطتك الغذائية، يوم بيوم",
+  "aiEstimateTag": "تقدير بالذكاء الاصطناعي",
+  "mealsTotalEstimated": "مجموع الوجبات (مع التقدير)",
+  "estimatingPlan": "عم نحسب سعرات وجباتك…",
+  "estimatePlanHint": "في وجبات بخطتك بدون سعرات. احسبها من الأكلات والكميات (تقدير بالذكاء الاصطناعي).",
+  "estimatePlanButton": "احسب السعرات",
+  "plannedTodayEstimated": "خطتك لليوم: ~{value} (تقدير، ليس مأكولًا)",
+  "@plannedTodayEstimated": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "compositionTrendTitle": "الوزن والدهون والعضل",
+  "compositionTrendHint": "التغيير من أول فحص ({date}). الأحسن: الدهون تنزل والعضل يثبت أو يزيد.",
+  "@compositionTrendHint": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingTitle": "قائمة المشتريات",
+  "shoppingNoPlan": "فعّل خطة عشان تطلعلك قائمة مشترياتها.",
+  "shoppingIntroDays": "كل أكل خطتك لـ {days} أيام، والكميات مجموعة.",
+  "@shoppingIntroDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingIntroDay": "كل أكل خطتك ليوم واحد، والكميات مجموعة.",
+  "shoppingLeft": "ضايل {left} من {total}",
+  "@shoppingLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingReset": "امسح التأشير",
+  "shoppingTimes": "{n} مرات بالخطة",
+  "@shoppingTimes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingNote": "الكميات مجموعة زي ما هي مكتوبة بالخطة؛ الأكل المكتوب بوحدات مختلفة بيطلع بسطر لحاله.",
+  "fastingUntil": "صايم · بتقدر تاكل الساعة {time}. تذكيرات الوجبات موقّفة لهداك الوقت.",
+  "@fastingUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "eatingWindowUntil": "نافذة الأكل مفتوحة لحد الساعة {time}",
+  "@eatingWindowUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reportTitle": "تقرير للأخصائي",
+  "reportIntro": "اعمل ملف PDF وابعته للأخصائي أو الدكتور. إنت بتختار وين يروح.",
+  "reportIncludesPlan": "معلوماتك وخطتك الحالية",
+  "reportIncludesWeek": "آخر 7 أيام: السعرات، وجبات الخطة اللي أكلتها، المي",
+  "reportIncludesBody": "آخر فحص InBody والتغيير عن اللي قبله",
+  "reportIncludesFasting": "الصيام بآخر 7 أيام",
+  "reportMake": "اعمل التقرير",
+  "reportMaking": "عم نجهّز التقرير…",
+  "reportFailed": "ما زبط نعمل التقرير. جرّب كمان مرة.",
+  "reportPrivacy": "الملف بينعمل على موبايلك وما بيروح لأي مكان إلا اللي إنت بتبعتله. أول مرة الموبايل بينزّل خط مجاني من Google.",
+  "reportPdfTitle": "تقرير NutriMate",
+  "reportPdfFooter": "القيم زي ما انسجلت بالتطبيق؛ القيم التقديرية مش مقاسة.",
+  "reportPdfPerson": "المعلومات",
+  "reportPdfName": "الاسم",
+  "reportPdfHeight": "الطول",
+  "reportPdfWeight": "الوزن",
+  "reportPdfTarget": "الوزن المستهدف",
+  "reportPdfPlan": "الخطة الحالية",
+  "reportPdfSince": "من {date}",
+  "@reportPdfSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPdfWeek": "آخر 7 أيام",
+  "reportPdfDay": "اليوم",
+  "reportPdfKcal": "السعرات المأكولة",
+  "reportPdfMeals": "وجبات الخطة المأكولة",
+  "reportPdfWater": "المي",
+  "reportPdfWeekNote": "الأيام اللي ما انسجل فيها إشي بتطلع 0، يعني ما انسجل مش بالضرورة ما انأكل.",
+  "reportPdfBody": "فحص InBody بتاريخ {date}",
+  "@reportPdfBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPdfChange": "التغيير",
+  "reportPdfFasting": "الصيام",
+  "reportPdfFastingLine": "{count} مرات صيام بآخر 7 أيام، {reached} منهم وصلت هدفها.",
+  "@reportPdfFastingLine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "reached": {
+        "type": "int"
+      }
+    }
+  },
+  "reportPdfNotes": "ملاحظات من البروفايل",
+  "reportPdfAllergies": "الحساسية",
+  "reportPdfConditions": "حالات صحية",
+  "widgetWater": "المي: {value}",
+  "@widgetWater": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetFasting": "صايم لحد {time}",
+  "@widgetFasting": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetNoFast": "ما في صيام شغّال",
+  "planDailyTarget": "هدف خطتك اليومي",
+  "waterGoalAuto": "الهدف {value} مل · محسوب من وزنك (35 مل لكل كيلو)",
+  "@waterGoalAuto": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "adherenceTitle": "التزامك هالأسبوع",
+  "adherenceSummary": "التزمت {onPlan} من {days} أيام · {percent}% من وجبات الخطة",
+  "streakDays": "{count, plural, =1{يوم واحد} =2{يومين} few{{count} أيام} other{{count} يوم}}",
+  "@adherenceSummary": {
+    "placeholders": {
+      "onPlan": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@streakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "channelWeekly": "المتابعة الأسبوعية",
+  "reminderCheckInTitle": "اليوم فحص InBody",
+  "reminderCheckInBody": "اليوم موعد زيارتك الأسبوعية. ارفع تقرير InBody بعدها.",
+  "reminderNewPlanTitle": "جدول الأسبوع الجاي",
+  "reminderNewPlanBody": "أخذت الجدول الجديد من الأخصائي؟ ارفعه عشان التطبيق يمشي عليه.",
+  "weeklyRemindersTitle": "المتابعة الأسبوعية",
+  "weeklyRemindersNote": "بيذكّرك بيوم فحص InBody، وبعدها بـ3 ساعات بيذكّرك ترفع الجدول الجديد.",
+  "weeklyDayLabel": "اليوم",
+  "weeklyTimeLabel": "الساعة",
+  "ateChoices": "أكلت: {items}",
+  "whichDidYouEat": "شو أكلت بـ{meal}؟",
+  "choicesNote": "اختار شو أكلت من البدائل. السعرات بتضل حسب الخطة.",
+  "@ateChoices": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "@whichDidYouEat": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "swapFood": "بديل لأكلة",
+  "swapTitle": "بديل لأكلة بـ{meal}",
+  "swapNote": "اختار الأكلة. الاقتراحات تقدير AI، وتأكد من البديل مع الأخصائي.",
+  "swapOriginal": "الأصلية: حوالي {kcal} سعرة و{protein}غ بروتين (تقدير AI)",
+  "swapValues": "~{kcal} سعرة · {protein}غ بروتين (تقدير AI)",
+  "swapNone": "ما طلع اقتراحات هالمرة. جرّب كمان مرة.",
+  "swapAdd": "أضفها لسجل اليوم",
+  "swapAdded": "انضافت لسجل اليوم",
+  "swapLogName": "بديل: {food}",
+  "@swapTitle": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "@swapOriginal": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      }
+    }
+  },
+  "@swapValues": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      }
+    }
+  },
+  "@swapLogName": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "themeTitle": "المظهر",
+  "themeSystem": "حسب الجوال",
+  "themeLight": "فاتح",
+  "themeDark": "ليلي",
+  "progressPhotosTitle": "صور التقدّم",
+  "addPhoto": "أضف صورة",
+  "photosPrivate": "ما حدا بشوفها غيرك. بتنحفظ بشكل خاص على حسابك.",
+  "noPhotos": "ما في صور لسا. صوّر كل أسبوع بيوم فحص InBody، بنفس المكان والإضاءة.",
+  "firstVsLatest": "أول صورة وآخر صورة",
+  "allPhotos": "كل الصور ({count})",
+  "deletePhotoTitle": "تحذف هالصورة؟",
+  "deletePhotoBody": "بتنحذف من حسابك وما بترجع.",
+  "@allPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineShowingSaved": "ما في نت: عم نعرض آخر نسخة محفوظة",
+  "syncing": "رجع النت: عم نبعث تسجيلاتك",
+  "offlinePending": "{count, plural, =1{تسجيل واحد بانتظار الإرسال} =2{تسجيلين بانتظار الإرسال} few{{count} تسجيلات بانتظار الإرسال} other{{count} تسجيل بانتظار الإرسال}}",
+  "@offlinePending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "generatePlan": "اعملي جدول (AI)",
+  "generatePlanHint": "لأسبوع ما قدرت تروح فيه عالأخصائي",
+  "generatePlanTitle": "أعملك جدول لهالأسبوع؟",
+  "generatePlanBody": "بكتبلك 7 أيام على نمط آخر جدول من أخصائيك: نفس الوجبات والمواعيد والسعرات، بأكلات منوّعة وبدون إشي عندك حساسية منه. بياخذ حوالي دقيقة. كل الأرقام تقدير AI، فراجعه مع أخصائيك.",
+  "generatePlanGo": "اعمله",
+  "working": "عم نشتغل…",
+  "aiPlanBanner": "هالجدول معمول بالـ AI، مش من أخصائيك. كل الأرقام تقدير، راجعه مع أخصائيك أول ما تقدر.",
+  "downloadPdf": "نزّله PDF",
+  "pdfAiNote": "جدول معمول بالـ AI: الأرقام تقديرية. يرجى مراجعته مع أخصائي التغذية.",
+  "pdfDay": "اليوم {n}",
+  "pdfMeal": "الوجبة",
+  "pdfTime": "الوقت",
+  "pdfFoods": "الأكل",
+  "pdfKcal": "سعرة",
+  "pdfDailyTotal": "مجموع اليوم",
+  "pdfNotes": "ملاحظات",
+  "pdfGeneratedOn": "تاريخ الإصدار {date}",
+  "pdfEveryDay": "كل يوم",
+  "@pdfDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@pdfGeneratedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+mobile/env/*.json
+!mobile/env/example.json
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase-admin*.json
+**/service-account*.json
+
+# Backend
+backend/node_modules/
+backend/dist/
+backend/coverage/
+*.tsbuildinfo
+
+# Flutter
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins-dependencies
+mobile/lib/l10n/app_localizations*.dart
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

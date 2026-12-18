@@ -1,0 +1,1334 @@
+{
+  "@@locale": "en",
+  "appTitle": "NutriMate AI",
+  "tagline": "Your personal nutrition companion",
+  "switchLanguage": "العربية",
+  "retry": "Retry",
+  "signOut": "Sign out",
+  "cancel": "Cancel",
+  "save": "Save",
+  "next": "Next",
+  "back": "Back",
+  "ok": "OK",
+  "loginTitle": "Welcome back",
+  "email": "Email",
+  "password": "Password",
+  "confirmPassword": "Confirm password",
+  "signIn": "Sign in",
+  "noAccount": "Don't have an account?",
+  "createAccount": "Create account",
+  "forgotPassword": "Forgot password?",
+  "haveAccount": "Already have an account?",
+  "signupTitle": "Create your account",
+  "signUp": "Sign up",
+  "passwordRules": "At least 8 characters, with letters and numbers.",
+  "checkEmailTitle": "Check your email",
+  "checkEmailBody": "We sent a confirmation link to your email. Open it on this phone to activate your account.",
+  "forgotTitle": "Reset password",
+  "forgotBody": "Enter your email and we'll send you a link to set a new password.",
+  "sendResetLink": "Send reset link",
+  "resetLinkSent": "If an account exists for this email, a reset link has been sent.",
+  "resetTitle": "Set a new password",
+  "newPassword": "New password",
+  "updatePassword": "Update password",
+  "errRequired": "This field is required",
+  "errEmail": "Enter a valid email",
+  "errPasswordShort": "Use at least 8 characters",
+  "errPasswordWeak": "Include both letters and numbers",
+  "errPasswordMismatch": "Passwords don't match",
+  "errInvalidNumber": "Enter a valid number",
+  "errNumberRange": "Must be between {min} and {max}",
+  "@errNumberRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "errAgeRange": "Age must be between 16 and 100",
+  "errInvalidCredentials": "Incorrect email or password",
+  "errEmailNotConfirmed": "Please confirm your email first",
+  "errEmailTaken": "An account with this email already exists",
+  "errWeakPassword": "This password is too weak",
+  "errRateLimited": "Too many attempts. Please wait and try again.",
+  "errNetwork": "No connection. Check your internet and try again.",
+  "errSessionExpired": "Your session expired. Please sign in again.",
+  "errValidation": "Some information is invalid. Please review it.",
+  "errServer": "Something went wrong on our side. Please try again.",
+  "errUnknown": "Something went wrong. Please try again.",
+  "loadingProfile": "Loading your profile…",
+  "profileLoadFailed": "We couldn't load your profile.",
+  "onboardingTitle": "Your health profile",
+  "editProfile": "Edit profile",
+  "stepPersonal": "About you",
+  "stepNutrition": "Nutrition",
+  "stepRoutine": "Daily routine",
+  "fullName": "Full name",
+  "dateOfBirth": "Date of birth",
+  "selectDate": "Select date",
+  "gender": "Sex",
+  "genderHint": "Used only for calorie formulas",
+  "genderMale": "Male",
+  "genderFemale": "Female",
+  "heightCm": "Height (cm)",
+  "weightKg": "Current weight (kg)",
+  "targetWeightKg": "Target weight (kg)",
+  "activityLevel": "Activity level",
+  "activitySedentary": "Sedentary — little or no exercise",
+  "activityLight": "Light — 1–3 days/week",
+  "activityModerate": "Moderate — 3–5 days/week",
+  "activityActive": "Active — 6–7 days/week",
+  "activityVeryActive": "Very active — physical job or twice daily",
+  "goal": "Primary goal",
+  "goalLose": "Lose weight",
+  "goalMaintain": "Maintain",
+  "goalGain": "Gain weight",
+  "dietaryPreferences": "Dietary preferences",
+  "allergies": "Food allergies",
+  "intolerances": "Food intolerances",
+  "medicalConditions": "Medical conditions",
+  "optional": "Optional",
+  "addItemHint": "Type and press add",
+  "add": "Add",
+  "removeItem": "Remove {item}",
+  "@removeItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepTime": "Usual sleep time",
+  "wakeTime": "Usual wake time",
+  "selectTime": "Select time",
+  "finish": "Finish",
+  "medicalNote": "If you have a medical condition, follow your doctor's or dietitian's guidance.",
+  "estimatesDisclaimer": "These numbers are estimates from standard formulas (Mifflin-St Jeor), not a medical diagnosis. Your dietitian's plan always comes first.",
+  "helloName": "Hello, {name}",
+  "@helloName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "yourEstimates": "Your estimates",
+  "currentWeight": "Current weight",
+  "targetWeight": "Target weight",
+  "bmi": "BMI",
+  "bmiUnderweight": "Underweight",
+  "bmiNormal": "Normal",
+  "bmiOverweight": "Overweight",
+  "bmiObese": "Obese",
+  "bmr": "Resting energy (BMR)",
+  "tdee": "Daily energy use (TDEE)",
+  "calorieTarget": "Suggested daily calories",
+  "macros": "Suggested macros",
+  "protein": "Protein",
+  "carbs": "Carbs",
+  "fat": "Fat",
+  "kcalValue": "{value} kcal",
+  "@kcalValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gramsValue": "{value} g",
+  "@gramsValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "kgValue": "{value} kg",
+  "@kgValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "estimateBadge": "Estimate",
+  "myPlans": "My nutrition plans",
+  "todaySchedule": "Today's meals",
+  "plansTitle": "Nutrition plans",
+  "uploadPlan": "Upload plan",
+  "uploadFromCamera": "Take a photo",
+  "uploadFromGallery": "Choose an image",
+  "uploadFromFile": "Choose a PDF or image",
+  "uploading": "Uploading…",
+  "noPlansYet": "No plans yet. Upload the plan your dietitian gave you to get started.",
+  "activeBadge": "Active",
+  "statusExtracting": "Reading…",
+  "statusReview": "Needs review",
+  "statusConfirmed": "Confirmed",
+  "statusFailed": "Couldn't read",
+  "untitledPlan": "Untitled plan",
+  "mealCount": "{count, plural, =0{No meals} =1{1 meal} other{{count} meals}}",
+  "@mealCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comparePlans": "Compare plans",
+  "extractingTitle": "Reading your plan…",
+  "extractingBody": "This usually takes under a minute. You can leave this screen; we'll keep working.",
+  "failedTitle": "We couldn't read this plan",
+  "deletePlan": "Delete plan",
+  "deleteConfirm": "Delete this plan? This can't be undone.",
+  "delete": "Delete",
+  "setActive": "Set as active plan",
+  "activePlan": "Active plan",
+  "reviewTitle": "Review your plan",
+  "reviewIntro": "AI read this from your file and can make mistakes. Check it against your dietitian's plan and fix anything that's off. Nothing is saved until you confirm.",
+  "planName": "Plan name",
+  "mealName": "Meal name",
+  "mealTime": "Time",
+  "noTime": "No time",
+  "foodName": "Food",
+  "quantity": "Amount",
+  "unit": "Unit",
+  "notes": "Notes",
+  "instructions": "Instructions",
+  "calories": "Calories",
+  "addFood": "Add food",
+  "addMeal": "Add meal",
+  "removeMeal": "Remove meal",
+  "clearTime": "Clear time",
+  "activateAfterSave": "Use this plan from today (your current plan ends)",
+  "confirmPlan": "Confirm and save",
+  "aiWarningsTitle": "Notes from the AI reader",
+  "issuesTitle": "Please double-check",
+  "issuesNote": "These are flags only. Your plan is kept exactly as written. Ask your dietitian if something looks wrong.",
+  "dailyTotalsStated": "Daily totals (as written in the plan)",
+  "mealsTotal": "Total of meals",
+  "originalFile": "Original file",
+  "issueMissingTime": "{meal}: no time written",
+  "@issueMissingTime": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "issueMissingQuantity": "{meal}: \"{food}\" has no amount",
+  "@issueMissingQuantity": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      },
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "issueMacroMismatch": "{meal}: the macros add up to about {computed} kcal, but {stated} kcal is written",
+  "@issueMacroMismatch": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      },
+      "computed": {
+        "type": "String"
+      },
+      "stated": {
+        "type": "String"
+      }
+    }
+  },
+  "issueDailyMismatch": "The meals add up to {sum} kcal, but the daily total says {stated} kcal",
+  "@issueDailyMismatch": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      },
+      "stated": {
+        "type": "String"
+      }
+    }
+  },
+  "issueAllergy": "{meal}: \"{food}\" may contain {allergen}, which is on your allergy list",
+  "@issueAllergy": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      },
+      "food": {
+        "type": "String"
+      },
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
+  "issueNoMeals": "No meals were found",
+  "errUnsupportedFile": "Only PDF, JPG and PNG files are supported.",
+  "errFileTooLarge": "This file is too large. Images must be under 5 MB and PDFs under 10 MB.",
+  "errUploadLimit": "You've reached today's upload limit. Try again tomorrow.",
+  "errExtractionInProgress": "Another plan is still being read. Wait for it to finish.",
+  "errPlansUnavailable": "Plan reading isn't available right now. Please try later.",
+  "errPlanActive": "You can't delete your active plan. Choose another active plan first.",
+  "failNotAPlan": "This file doesn't look like a nutrition plan.",
+  "failUnreadable": "The file couldn't be opened. Try a clearer photo or a different PDF.",
+  "failTemporary": "The reader was busy or interrupted. Try again.",
+  "failGeneric": "Something went wrong while reading the plan.",
+  "scheduleTitle": "Today's meals",
+  "noActivePlan": "You don't have an active plan yet.",
+  "goToPlans": "Go to my plans",
+  "changeTime": "Change time",
+  "resetTime": "Use the plan's time",
+  "customTimeBadge": "Your time",
+  "planTimeLabel": "Plan time: {time}",
+  "@planTimeLabel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "compareTitle": "Compare plans",
+  "planA": "First plan",
+  "planB": "Second plan",
+  "needTwoPlans": "You need at least two confirmed plans to compare.",
+  "difference": "Difference",
+  "notStated": "—",
+  "mealsLabel": "Meals",
+  "manualEntry": "Enter manually",
+  "addPlan": "Add plan",
+  "manualIntro": "Type the plan exactly as your dietitian wrote it. Leave anything that isn't written empty.",
+  "mWeight": "Weight",
+  "mBodyFatPercent": "Body fat %",
+  "mBodyFatMass": "Body fat mass",
+  "mSkeletalMuscleMass": "Skeletal muscle mass",
+  "mTotalMuscleMass": "Total muscle mass",
+  "mFatFreeMass": "Fat-free mass",
+  "mBmi": "BMI",
+  "mVisceralFatLevel": "Visceral fat level",
+  "mTotalBodyWater": "Total body water",
+  "mBmr": "Basal metabolic rate",
+  "mWaist": "Waist",
+  "mHip": "Hip",
+  "mWaistHipRatio": "Waist-hip ratio",
+  "mProtein": "Protein",
+  "mMinerals": "Minerals",
+  "mOther": "Other measurement",
+  "unitKg": "kg",
+  "unitCm": "cm",
+  "unitL": "L",
+  "unitKcal": "kcal",
+  "unitBmi": "kg/m²",
+  "noVisitDate": "No visit date",
+  "changeSame": "Your recorded {metric} did not change.",
+  "@changeSame": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      }
+    }
+  },
+  "changeUp": "Your recorded {metric} increased by {amount}.",
+  "@changeUp": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "changeDown": "Your recorded {metric} decreased by {amount}.",
+  "@changeDown": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "changesSummary": "What changed",
+  "changesCaveat": "These are the recorded numbers only. Readings can vary with hydration, meals, time of day and the device, so a change does not by itself prove fat or muscle loss or gain.",
+  "metricLabel": "Measurement",
+  "metricNameLabel": "Measurement name",
+  "valueLabel": "Value",
+  "removeMeasurement": "Remove measurement",
+  "addMeasurement": "Add measurement",
+  "errVisitDate": "Choose the visit date",
+  "errDuplicateMetric": "Each measurement can appear only once",
+  "errNoMeasurements": "Add at least one measurement",
+  "visitDateLabel": "Visit date",
+  "deviceLabel": "Device (optional)",
+  "saveReport": "Confirm and save",
+  "viewOriginal": "View original report",
+  "deleteReportConfirm": "Delete this visit? This can't be undone.",
+  "reviewReportTitle": "Review measurements",
+  "bodyTitle": "Body composition",
+  "readingReport": "Reading your report…",
+  "reportFailedTitle": "We couldn't read this report",
+  "reviewReportIntro": "Check every value against the original report and fix anything wrong. Nothing is saved until you confirm.",
+  "correctionsTitle": "Your corrections",
+  "failNotAReport": "This file doesn't look like a body composition report.",
+  "failNoMeasurements": "No measurements could be read from this report. You can enter them manually.",
+  "warnOutOfRange": "{metric}: the value read looks impossible and was left out.",
+  "@warnOutOfRange": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      }
+    }
+  },
+  "warnUnit": "{metric}: the unit couldn't be converted and the value was left out.",
+  "@warnUnit": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      }
+    }
+  },
+  "manualMeasurements": "Enter measurements",
+  "manualReportIntro": "Type the measurements from your visit. Add only what was actually measured.",
+  "chartNeedsTwo": "Save at least two visits to see your progress chart.",
+  "compareVisits": "Compare visits",
+  "addReport": "Add visit",
+  "noReportsYet": "No visits yet. Add your body composition report after each dietitian visit.",
+  "compareNeedsTwo": "You need at least two saved visits to compare.",
+  "visitA": "Visit",
+  "visitB": "Compare with",
+  "sameVisit": "Choose two different visits.",
+  "openBody": "Body composition",
+  "unitG": "g",
+  "unitMl": "ml",
+  "unitPiece": "piece",
+  "unitTbsp": "tbsp",
+  "unitTsp": "tsp",
+  "unitCup": "cup",
+  "unitSlice": "slice",
+  "unitServing": "serving",
+  "unitKcalShort": "kcal",
+  "basisVerified": "From the food database (verified)",
+  "basisDatabase": "From the food database (not verified)",
+  "basisCustom": "Your custom food",
+  "basisPlan": "As written in your plan",
+  "basisEstimate": "Estimate",
+  "basisUser": "Entered by you",
+  "sourceUser": "Entered by you",
+  "incompleteTotals": "{count} item(s) have missing values, so the real total may be higher.",
+  "@incompleteTotals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statusEaten": "Eaten",
+  "statusSkipped": "Skipped",
+  "statusLater": "Record later",
+  "findFood": "Find food",
+  "searchFoodHint": "Search in Arabic or English",
+  "addCustomFood": "Add my own food",
+  "noFoodsFound": "No foods found. Add your own or type it in.",
+  "perServing": "Per {amount} {unit}",
+  "@perServing": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "verified": "Verified",
+  "unverified": "Not verified",
+  "amountLabel": "Amount",
+  "unverifiedNote": "These values are not verified. Check the package label when you can.",
+  "caloriesOptional": "Calories (optional)",
+  "proteinG": "Protein g",
+  "carbsG": "Carbs g",
+  "fatG": "Fat g",
+  "servingLabel": "Serving",
+  "sourceOptional": "Source (optional)",
+  "sourceHint": "e.g. package label",
+  "typeItIn": "Type it in",
+  "noSavedMeals": "No saved meals yet. Tick \"Save these foods as a meal\" when logging.",
+  "errNoItems": "Add at least one food",
+  "logMeal": "Log a meal",
+  "timeLabel": "Time",
+  "whatYouAte": "What you ate",
+  "mySavedMeals": "My saved meals",
+  "mealTotal": "Meal total",
+  "saveAsMeal": "Save these foods as a meal",
+  "savedMealName": "Saved meal name",
+  "recordNow": "Record now",
+  "undo": "Undo",
+  "ateAsPlanned": "Ate as planned",
+  "logWhatIAte": "Log what I ate",
+  "recordLater": "Record later",
+  "skipMeal": "Skip",
+  "eatenToday": "Eaten today",
+  "extraMeals": "Other meals",
+  "waterTitle": "Water",
+  "mlValue": "{value} ml",
+  "@mlValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "noWaterGoal": "No daily goal set",
+  "waterGoalOf": "Your goal: {value} ml",
+  "@waterGoalOf": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "setWaterGoal": "Set a goal",
+  "changeGoal": "Change goal",
+  "clearGoal": "Remove goal",
+  "customAmount": "Other amount",
+  "todayEntries": "Today",
+  "history": "History",
+  "days7": "7 days",
+  "days30": "30 days",
+  "days90": "90 days",
+  "consumedValue": "Eaten {value}",
+  "@consumedValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingValue": "{value} left",
+  "@remainingValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "overValue": "{value} over",
+  "@overValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "plannedToday": "Your plan for today: {value} (planned, not eaten)",
+  "@plannedToday": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "mealsDone": "Meals eaten",
+  "upcomingMeal": "Next meal",
+  "weightFromReport": "Weight (latest report)",
+  "latestBody": "Latest body composition",
+  "dailySummary": "Today so far",
+  "summaryNothingYet": "Nothing recorded yet today.",
+  "summaryMeals": "Meals recorded as eaten: {eaten}, skipped: {skipped}.",
+  "@summaryMeals": {
+    "placeholders": {
+      "eaten": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryLater": "{count} meal(s) still to record.",
+  "@summaryLater": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryUnder": "{value} left of your estimated target.",
+  "@summaryUnder": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryOver": "{value} above your estimated target.",
+  "@summaryOver": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryWaterGoal": "You reached your water goal.",
+  "errInvalidDate": "That date isn't allowed.",
+  "errPlanMealGone": "This meal is no longer in your active plan.",
+  "mChest": "Chest",
+  "mArm": "Arm",
+  "mThigh": "Thigh",
+  "srcHome": "Home",
+  "srcClinic": "Clinic",
+  "srcGym": "Gym",
+  "srcReport": "Body composition report",
+  "srcOther": "Other",
+  "progressTitle": "Weight & measurements",
+  "addEntry": "Add measurement",
+  "allTime": "All",
+  "deleteEntryConfirm": "Delete this entry?",
+  "noEntriesYet": "No entries in this period. Tap \"Add measurement\".",
+  "reportOnlyMetric": "This comes from body composition reports. Add a visit to see it here.",
+  "entries": "Entries",
+  "towardTarget": "Toward your target weight",
+  "progressLine": "Start {start} → now {current} · target {target}",
+  "@progressLine": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "targetReached": "You reached your target weight.",
+  "toGo": "{amount} to go ({percent}% of the way).",
+  "@toGo": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "awayFromTarget": "{amount} further from the target than at the start of this period.",
+  "@awayFromTarget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unitLb": "lb",
+  "unitIn": "in",
+  "measuredAt": "Measured at",
+  "noteOptional": "Note (optional)",
+  "weightFromEntry": "Weight (latest entry)",
+  "openProgress": "Weight & measurements",
+  "errUnitMismatch": "That unit doesn't fit this measurement.",
+  "errOutOfRange": "That value is outside the possible range.",
+  "navHome": "Home",
+  "navMeals": "Meals",
+  "navProgress": "Progress",
+  "menu": "Menu",
+  "macrosTitle": "Today's macros",
+  "leftLabel": "kcal left",
+  "overLabel": "kcal over",
+  "reminderMealTitle": "Time for {meal}",
+  "@reminderMealTitle": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderMealBody": "{time} · Open NutriMate to record what you ate.",
+  "@reminderMealBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderWaterTitle": "Time for some water",
+  "reminderWaterBody": "Have a glass and record it in NutriMate.",
+  "reminderLaterTitle": "Reminder: {meal}",
+  "@reminderLaterTitle": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderLaterBody": "You asked to be reminded about this meal.",
+  "channelMeals": "Meal reminders",
+  "channelWater": "Water reminders",
+  "remindersTitle": "Reminders",
+  "notifOff": "Notifications are off for NutriMate. Allow them to get reminders.",
+  "allowNotifications": "Allow notifications",
+  "notifDenied": "Notifications aren't allowed. You can turn them on in your phone's settings.",
+  "mealRemindersTitle": "Meal reminders",
+  "mealRemindersNote": "Uses your active plan's times, including times you changed. A meal you've already recorded today isn't reminded.",
+  "noPlanForReminders": "No active plan yet, so there are no meal times to remind you of.",
+  "remindWhen": "When",
+  "atMealTime": "At the meal time",
+  "minutesBefore": "{n} min before",
+  "@minutesBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "waterRemindersTitle": "Water reminders",
+  "waterRemindersNote": "Stops for the day once you reach your water goal.",
+  "fromLabel": "From",
+  "toLabel": "To",
+  "everyLabel": "Every",
+  "minutesShort": "{n} min",
+  "@minutesShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "waterRangeInvalid": "The end time is before the start time, so no water reminders will be sent.",
+  "quietHoursTitle": "Quiet hours",
+  "quietHoursNote": "No reminders during these hours.",
+  "remindersFooter": "Reminders are set on this phone for the next 7 days and refresh each time you open the app. Android may deliver them a few minutes late to save battery.",
+  "remindMeLater": "Remind me",
+  "remindIn": "Remind me in",
+  "remindSet": "Reminder set for {time}.",
+  "@remindSet": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayN": "Day {n}",
+  "@dayN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "everyDay": "Every day",
+  "planDayOf": "Day {day} of {total}",
+  "@planDayOf": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "changeDay": "Change day",
+  "whichDayToday": "Which day of the plan is today?",
+  "dayLabel": "Day",
+  "timeAllDays": "Set for {meal} on every day of the plan.",
+  "@timeAllDays": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "compareDayNote": "Weekly plans are compared using day 1.",
+  "planDays": "{n} days",
+  "@planDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayPrefix": "Day {n}: {text}",
+  "@dayPrefix": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "mInbodyScore": "InBody Score",
+  "mSmi": "Skeletal muscle index (SMI)",
+  "mObesityDegree": "Obesity degree",
+  "mRecommendedCalories": "Recommended calorie intake",
+  "mTargetWeight": "Target weight",
+  "mWeightControl": "Weight control",
+  "mFatControl": "Fat control",
+  "mMuscleControl": "Muscle control",
+  "partRightArm": "Right arm",
+  "partLeftArm": "Left arm",
+  "partTrunk": "Trunk",
+  "partRightLeg": "Right leg",
+  "partLeftLeg": "Left leg",
+  "segLean": "{part} · lean mass",
+  "@segLean": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "segLeanPct": "{part} · lean %",
+  "@segLeanPct": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "segFat": "{part} · fat",
+  "@segFat": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "segFatPct": "{part} · fat %",
+  "@segFatPct": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "segmentalLeanTitle": "Segmental lean analysis",
+  "segmentalFatTitle": "Segmental fat analysis",
+  "segPctNote": "% is compared with the ideal the device set for you.",
+  "weightControlTitle": "Weight control",
+  "controlNote": "As printed by the device: − means to lose, + means to gain.",
+  "rangeUnder": "Below normal",
+  "rangeNormal": "Within normal",
+  "rangeOver": "Above normal",
+  "normalRange": "Normal range {low}–{high}",
+  "@normalRange": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreOutOf": "{score}/100",
+  "@scoreOutOf": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "measurementsTitle": "Measurements",
+  "fromPhoto": "From a photo",
+  "takePhoto": "Take a photo",
+  "chooseFromGallery": "Choose from gallery",
+  "analyzingPhoto": "Estimating…",
+  "photoReviewTitle": "What we see in the photo",
+  "photoEstimateNote": "These are rough estimates from a photo, not exact values. Untick anything wrong; you can tap an item after adding it to fix its name or numbers.",
+  "photoNotFood": "This photo doesn't seem to show food or drink.",
+  "addSelected": "Add selected",
+  "confidenceLow": "Low confidence",
+  "confidenceMedium": "Medium confidence",
+  "confidenceHigh": "High confidence",
+  "gramsApprox": "~{grams} g",
+  "@gramsApprox": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "editItem": "Edit item",
+  "errAiDailyLimit": "You've reached today's limit for this AI feature. Try again tomorrow.",
+  "errAiTemporary": "The AI couldn't answer right now. Try again in a moment.",
+  "assistantTitle": "Nutrition assistant",
+  "assistantIntro": "Ask about your plan, today's meals or water. Answers use your records in the app. This is not medical advice; for medical questions ask your dietitian or doctor.",
+  "assistantNotSaved": "This chat is not saved.",
+  "askHint": "Ask a question…",
+  "send": "Send",
+  "suggest1": "What is left for me to eat today?",
+  "suggest2": "What is tomorrow's breakfast?",
+  "suggest3": "Give me a tip to drink more water",
+  "thinking": "Thinking…",
+  "weeklyTitle": "Weekly summary",
+  "weeklyIntro": "A short summary of the last 7 days, written by AI from your own records. The numbers are counted by the app, not guessed.",
+  "makeSummary": "Write my summary",
+  "noWeekRecords": "Nothing recorded in the last 7 days yet, so there is nothing to summarize.",
+  "weekNumbers": "This week's numbers",
+  "weekRange": "Days",
+  "statPlannedEaten": "Plan meals you ate",
+  "statSkipped": "Plan meals you skipped",
+  "statExtra": "Extra meals",
+  "statAvgKcal": "Average recorded calories",
+  "statWaterDays": "Days you reached your water goal",
+  "statWeight": "Weight",
+  "statOf": "{a} of {b}",
+  "@statOf": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "statMissingKcal": "{n} items have no calories, so the real average is higher.",
+  "@statMissingKcal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "winsTitle": "What went well",
+  "focusTitle": "Focus for next week",
+  "tipTitle": "Tip",
+  "aiWrittenNote": "Written by AI from your numbers. Not medical advice.",
+  "fastingTitle": "Fasting timer",
+  "chooseFast": "Choose your fast",
+  "fastSplit": "{fast}:{eat}",
+  "@fastSplit": {
+    "placeholders": {
+      "fast": {
+        "type": "int"
+      },
+      "eat": {
+        "type": "int"
+      }
+    }
+  },
+  "fastStartsNow": "Starts now",
+  "fastStartedAt": "Started at {time}",
+  "@fastStartedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fastStartedEarlierHint": "Already fasting? Tap to set when you started.",
+  "startFast": "Start fasting",
+  "fastElapsed": "Fasting for",
+  "fastRemaining": "{time} left",
+  "@fastRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fastGoalReached": "Goal reached",
+  "fastEndsAt": "Goal at {time}",
+  "@fastEndsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "endFast": "End fast",
+  "endFastQ": "End your fast?",
+  "endFastBody": "You've fasted for {time}.",
+  "@endFastBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fastHistory": "Recent fasts",
+  "fastHistoryLine": "{h} h {m} min of {target} h",
+  "@fastHistoryLine": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "fastDoneTitle": "Fasting goal reached",
+  "fastDoneBody": "You completed {hours} hours. End the fast in the app when you eat.",
+  "@fastDoneBody": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "fastingNote": "If you have a medical condition, are pregnant or take medication, check with your doctor or dietitian before fasting.",
+  "errFastRunning": "A fast is already running.",
+  "errFastStart": "That start time is not valid (up to 48 hours ago).",
+  "planEndedOn": "Ended {date}",
+  "@planEndedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "changeSinceVisit": "Change since {date}",
+  "@changeSinceVisit": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "daysBetween": "{days} days between the two visits.",
+  "@daysBetween": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "explainTitle": "What your results mean",
+  "whatChanged": "What changed",
+  "whatItMeans": "What the numbers mean",
+  "explaining": "Explaining your results…",
+  "explainHint": "Get a simple explanation of this visit, written by AI from your numbers.",
+  "explainButton": "Explain my results",
+  "weightUpdated": "Your weight is now {weight} (used for your calorie estimate).",
+  "@weightUpdated": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "appTagline": "Your nutrition plan, day by day",
+  "aiEstimateTag": "AI estimate",
+  "mealsTotalEstimated": "Meals total (with AI estimates)",
+  "estimatingPlan": "Calculating the calories of your meals…",
+  "estimatePlanHint": "Your plan has meals without calories. Calculate them from the foods and amounts (AI estimate).",
+  "estimatePlanButton": "Calculate calories",
+  "plannedTodayEstimated": "Your plan for today: ~{value} (estimate, not eaten)",
+  "@plannedTodayEstimated": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "compositionTrendTitle": "Weight, fat and muscle",
+  "compositionTrendHint": "Change since your first visit ({date}). Best: fat down, muscle steady or up.",
+  "@compositionTrendHint": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingTitle": "Shopping list",
+  "shoppingNoPlan": "Set an active plan to get its shopping list.",
+  "shoppingIntroDays": "Everything in your plan for its {days} days, amounts added up.",
+  "@shoppingIntroDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingIntroDay": "Everything in your plan for one day, amounts added up.",
+  "shoppingLeft": "{left} of {total} left",
+  "@shoppingLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingReset": "Clear ticks",
+  "shoppingTimes": "{n}× in the plan",
+  "@shoppingTimes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingNote": "Amounts are added up as written in the plan; foods written in different units are listed separately.",
+  "fastingUntil": "Fasting · you can eat at {time}. Meal reminders are paused until then.",
+  "@fastingUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "eatingWindowUntil": "Eating window open until {time}",
+  "@eatingWindowUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reportTitle": "Report for your dietitian",
+  "reportIntro": "Make a PDF to send to your dietitian or doctor. You choose where it goes.",
+  "reportIncludesPlan": "Your details and current plan",
+  "reportIncludesWeek": "The last 7 days: calories, plan meals eaten, water",
+  "reportIncludesBody": "Your latest InBody visit and the change since the one before",
+  "reportIncludesFasting": "Fasts in the last 7 days",
+  "reportMake": "Make the report",
+  "reportMaking": "Making the report…",
+  "reportFailed": "Could not make the report. Try again.",
+  "reportPrivacy": "The file is made on your phone and only shared where you send it. The first time, the phone downloads a free font from Google.",
+  "reportPdfTitle": "NutriMate report",
+  "reportPdfFooter": "Values as recorded in the app; \"estimate\" values are not measured.",
+  "reportPdfPerson": "Person",
+  "reportPdfName": "Name",
+  "reportPdfHeight": "Height",
+  "reportPdfWeight": "Weight",
+  "reportPdfTarget": "Target weight",
+  "reportPdfPlan": "Current plan",
+  "reportPdfSince": "since {date}",
+  "@reportPdfSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPdfWeek": "Last 7 days",
+  "reportPdfDay": "Day",
+  "reportPdfKcal": "Calories eaten",
+  "reportPdfMeals": "Plan meals eaten",
+  "reportPdfWater": "Water",
+  "reportPdfWeekNote": "Days with nothing recorded show 0; that means not recorded, not necessarily not eaten.",
+  "reportPdfBody": "InBody visit {date}",
+  "@reportPdfBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPdfChange": "Change",
+  "reportPdfFasting": "Fasting",
+  "reportPdfFastingLine": "{count} fasts in the last 7 days, {reached} reached their goal.",
+  "@reportPdfFastingLine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "reached": {
+        "type": "int"
+      }
+    }
+  },
+  "reportPdfNotes": "Notes from the profile",
+  "reportPdfAllergies": "Allergies",
+  "reportPdfConditions": "Medical conditions",
+  "widgetWater": "Water: {value}",
+  "@widgetWater": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetFasting": "Fasting until {time}",
+  "@widgetFasting": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetNoFast": "No fast running",
+  "planDailyTarget": "Your plan's daily total",
+  "waterGoalAuto": "Goal {value} ml · suggested from your weight (35 ml per kg)",
+  "@waterGoalAuto": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "adherenceTitle": "This week on plan",
+  "adherenceSummary": "On plan {onPlan} of {days} days · {percent}% of planned meals",
+  "streakDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@adherenceSummary": {
+    "placeholders": {
+      "onPlan": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@streakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "channelWeekly": "Weekly check-in",
+  "reminderCheckInTitle": "InBody day",
+  "reminderCheckInBody": "Your weekly visit is today. Upload the InBody report after it.",
+  "reminderNewPlanTitle": "Next week's plan",
+  "reminderNewPlanBody": "Got the new plan from your dietitian? Upload it so the app follows it.",
+  "weeklyRemindersTitle": "Weekly check-in",
+  "weeklyRemindersNote": "Reminds you on your InBody day, then to upload the new plan 3 hours later.",
+  "weeklyDayLabel": "Day",
+  "weeklyTimeLabel": "Time",
+  "ateChoices": "Had: {items}",
+  "whichDidYouEat": "What did you have for {meal}?",
+  "choicesNote": "Pick what you ate. Calories stay as planned.",
+  "@ateChoices": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "@whichDidYouEat": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "swapFood": "Swap a food",
+  "swapTitle": "Swap a food in {meal}",
+  "swapNote": "Pick a food. Suggestions are AI estimates; check swaps with your dietitian.",
+  "swapOriginal": "Original: about {kcal} kcal, {protein} g protein (AI estimate)",
+  "swapValues": "~{kcal} kcal · {protein} g protein (AI estimate)",
+  "swapNone": "No suggestions this time. Try again.",
+  "swapAdd": "Add to today's log",
+  "swapAdded": "Added to today's log",
+  "swapLogName": "Swap: {food}",
+  "@swapTitle": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "@swapOriginal": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      }
+    }
+  },
+  "@swapValues": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      }
+    }
+  },
+  "@swapLogName": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "themeTitle": "Appearance",
+  "themeSystem": "Follow the phone",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "progressPhotosTitle": "Progress photos",
+  "addPhoto": "Add photo",
+  "photosPrivate": "Only you can see these. They are stored privately on your account.",
+  "noPhotos": "No photos yet. Take one each week, on your InBody day, in the same spot and light.",
+  "firstVsLatest": "First vs latest",
+  "allPhotos": "All photos ({count})",
+  "deletePhotoTitle": "Delete this photo?",
+  "deletePhotoBody": "It's removed from your account and can't be brought back.",
+  "@allPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineShowingSaved": "No internet: showing your last saved copy",
+  "syncing": "Back online: sending your logs",
+  "offlinePending": "{count, plural, =1{1 log waiting to send} other{{count} logs waiting to send}}",
+  "@offlinePending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "generatePlan": "Make me a plan (AI)",
+  "generatePlanHint": "For a week you couldn't see your dietitian",
+  "generatePlanTitle": "Make a plan for this week?",
+  "generatePlanBody": "I'll write 7 days in the style of your last dietitian plan: same meals, times and calories, with varied foods and nothing you're allergic to. It takes about a minute. Everything is an AI estimate, so check it with your dietitian.",
+  "generatePlanGo": "Make it",
+  "working": "Working…",
+  "aiPlanBanner": "Made by AI, not by your dietitian. All values are estimates; check it with your dietitian when you can.",
+  "downloadPdf": "Download PDF",
+  "pdfAiNote": "AI-made plan: values are estimates. Please review with your dietitian.",
+  "pdfDay": "Day {n}",
+  "pdfMeal": "Meal",
+  "pdfTime": "Time",
+  "pdfFoods": "Foods",
+  "pdfKcal": "kcal",
+  "pdfDailyTotal": "Daily total",
+  "pdfNotes": "Notes",
+  "pdfGeneratedOn": "Made on {date}",
+  "pdfEveryDay": "Every day",
+  "@pdfDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@pdfGeneratedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}

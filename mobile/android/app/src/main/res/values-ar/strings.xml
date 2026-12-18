@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_open_app">افتح NutriMate عشان يبلّش</string>
+    <string name="widget_description">مي اليوم وحالة صيامك</string>
+</resources>
