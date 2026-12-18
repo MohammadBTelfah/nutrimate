@@ -22,6 +22,10 @@ import { PLAN_GENERATE_SYSTEM, type TemplateMeal, finalizeGenerated, generationT
 import { ExtractionSchema } from '../plans/extraction.schema.js';
 import { computeIssues, mealNutrients, sumNutrientsForDays } from '../plans/plan-rules.js';
 import { MAX_PLANS } from '../plans/plans.service.js';
+import type { UserDocument } from '../users/user.schema.js';
+
+/** A second AI plan within this window is refused as an accidental repeat. */
+export const PLAN_GENERATE_COOLDOWN_MS = 60_000;
 import { FOOD_SWAP_SYSTEM, FoodSwapSchema, normalizeFoodSwap } from './food-swap.js';
 import { INSIGHT_SYSTEM, InsightSchema, computeWeeklyStats, weekDays } from './insights.js';
 import { type EstimateMealInput, PLAN_ESTIMATE_SYSTEM, PlanEstimateSchema, normalizePlanEstimate } from './plan-estimate.js';
@@ -103,6 +107,24 @@ ${JSON.stringify(todo)}` }], {
    */
   async generatePlan(auth: AuthUser, dto: GeneratePlanDto) {
     const user = await this.users.resolve(auth);
+    // A paid call that takes about a minute: never run two at once or twice in a row by accident.
+    const key = user._id.toString();
+    if (this.generating.has(key)) throw new ConflictException({ code: 'GENERATION_IN_PROGRESS' });
+    const recent = await this.plans
+      .exists({ user: user._id, generated: true, createdAt: { $gte: new Date(Date.now() - PLAN_GENERATE_COOLDOWN_MS) } })
+      .exec();
+    if (recent) throw new ConflictException({ code: 'GENERATION_IN_PROGRESS' });
+    this.generating.add(key);
+    try {
+      return await this.runGeneratePlan(user, dto);
+    } finally {
+      this.generating.delete(key);
+    }
+  }
+
+  private readonly generating = new Set<string>();
+
+  private async runGeneratePlan(user: UserDocument, dto: GeneratePlanDto) {
     const [profile, template, count] = await Promise.all([
       this.profiles.findOne({ user: user._id }).lean().exec(),
       this.plans

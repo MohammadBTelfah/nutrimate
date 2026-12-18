@@ -57,6 +57,7 @@ String? _codeMessage(AppLocalizations t, String code) => switch (code) {
       'FILE_TOO_LARGE' => t.errFileTooLarge,
       'UPLOAD_LIMIT' || 'RETRY_LIMIT' => t.errUploadLimit,
       'EXTRACTION_IN_PROGRESS' || 'REPORT_EXTRACTING' => t.errExtractionInProgress,
+      'GENERATION_IN_PROGRESS' => t.errGenerationInProgress,
       'INVALID_VISIT_DATE' => t.errVisitDate,
       'INVALID_DATE' => t.errInvalidDate,
       'UNIT_MISMATCH' => t.errUnitMismatch,

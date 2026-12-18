@@ -1332,5 +1332,6 @@
     }
   },
   "generateCardTitle": "Couldn't see your dietitian?",
-  "generateCardBody": "Get a 7-day plan like your last one, as a PDF too."
+  "generateCardBody": "Get a 7-day plan like your last one, as a PDF too.",
+  "errGenerationInProgress": "A plan is already being made, or one was just made. Check your plans list."
 }

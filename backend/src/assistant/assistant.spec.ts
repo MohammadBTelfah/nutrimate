@@ -177,3 +177,32 @@ describe('plan generation', () => {
     expect(sumNutrientsForDays([{ calories: null }])).toBeNull();
   });
 });
+
+describe('plan generation guard', () => {
+  async function build(recent: boolean) {
+    const { AssistantService } = await import('./assistant.service.js');
+    let release!: () => void;
+    const run = vi.fn(() => new Promise((r) => (release = () => r({ id: 'p' }))));
+    const plans = { exists: vi.fn(() => ({ exec: async () => (recent ? { _id: 'x' } : null) })) };
+    const users = { resolve: async () => ({ _id: { toString: () => 'u1' } }) };
+    const svc = new AssistantService(null as never, plans as never, null as never, null as never, null as never, users as never, null as never, null as never, null as never);
+    (svc as unknown as { runGeneratePlan: typeof run }).runGeneratePlan = run;
+    return { svc, run, done: () => release() };
+  }
+
+  it('refuses a second request while one is running, then allows the next', async () => {
+    const { svc, run, done } = await build(false);
+    const first = svc.generatePlan({ id: 'a' } as never, { lang: 'ar' });
+    await new Promise((r) => setTimeout(r, 0));
+    await expect(svc.generatePlan({ id: 'a' } as never, { lang: 'ar' })).rejects.toMatchObject({ response: { code: 'GENERATION_IN_PROGRESS' } });
+    done();
+    await first;
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+
+  it('refuses a repeat within the cooldown without calling the AI', async () => {
+    const { svc, run } = await build(true);
+    await expect(svc.generatePlan({ id: 'a' } as never, { lang: 'ar' })).rejects.toMatchObject({ response: { code: 'GENERATION_IN_PROGRESS' } });
+    expect(run).not.toHaveBeenCalled();
+  });
+});
