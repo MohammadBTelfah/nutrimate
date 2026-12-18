@@ -8,6 +8,8 @@ import 'package:nutrimate/features/nutrition_plans/data/plans_repository.dart';
 import 'package:nutrimate/features/nutrition_plans/domain/nutrition_plan.dart';
 import 'package:nutrimate/features/profile/domain/health_profile.dart';
 
+import 'package:nutrimate/l10n/app_localizations.dart';
+import 'package:nutrimate/features/nutrition_plans/presentation/plan_widgets.dart';
 import 'app_test.dart' show tall;
 import 'fakes.dart';
 
@@ -266,6 +268,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('may contain peanut'), findsOneWidget);
+    expect(find.text('Snack: no time written'), findsNothing);
+    await tester.ensureVisible(find.byKey(const Key('planIssuesTile')));
+    await tester.tap(find.byKey(const Key('planIssuesTile')));
+    await tester.pumpAndSettle();
     expect(find.text('Snack: no time written'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('meal0Item0Qty')), '١٥');
@@ -376,4 +382,27 @@ void main() {
     expect(find.text('1,000'), findsOneWidget);
     expect(find.text('-800'), findsOneWidget);
   });
+
+testWidgets('plan flags: allergies stay open, other notes fold into one row', (tester) async {
+  final p = plan('f1', issues: const [
+    PlanIssue(code: 'ALLERGY_CONFLICT', mealIndex: 0, itemIndex: 0, detail: 'peanut'),
+    PlanIssue(code: 'MISSING_QUANTITY', mealIndex: 0, itemIndex: 0),
+    PlanIssue(code: 'MISSING_QUANTITY', mealIndex: 1, itemIndex: 0),
+    PlanIssue(code: 'MISSING_TIME', mealIndex: 1),
+  ]);
+  await tester.pumpWidget(MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: Scaffold(body: SingleChildScrollView(child: PlanFlags(plan: p))),
+  ));
+  await tester.pumpAndSettle();
+  expect(find.byKey(const Key('planAllergies')), findsOneWidget);
+  expect(find.textContaining('peanut'), findsOneWidget);
+  expect(find.text('3 notes on this plan'), findsOneWidget);
+  expect(find.text('2 foods without an amount · 1 meal without a time'), findsOneWidget);
+  expect(find.text('Breakfast: no time written'), findsNothing);
+  await tester.tap(find.byKey(const Key('planIssuesTile')));
+  await tester.pumpAndSettle();
+  expect(find.text('Breakfast: no time written'), findsOneWidget);
+});
 }

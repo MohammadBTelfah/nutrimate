@@ -206,6 +206,38 @@
   "activateAfterSave": "Use this plan from today (your current plan ends)",
   "confirmPlan": "Confirm and save",
   "aiWarningsTitle": "Notes from the AI reader",
+  "issuesCount": "{count, plural, =1{1 note on this plan} other{{count} notes on this plan}}",
+  "@issuesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "issuesNoAmount": "{count, plural, =1{1 food without an amount} other{{count} foods without an amount}}",
+  "@issuesNoAmount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "issuesNoTime": "{count, plural, =1{1 meal without a time} other{{count} meals without a time}}",
+  "@issuesNoTime": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "issuesOther": "{count, plural, =1{1 other note} other{{count} other notes}}",
+  "@issuesOther": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "issuesTitle": "Please double-check",
   "issuesNote": "These are flags only. Your plan is kept exactly as written. Ask your dietitian if something looks wrong.",
   "dailyTotalsStated": "Daily totals (as written in the plan)",

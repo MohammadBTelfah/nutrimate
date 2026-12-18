@@ -88,17 +88,40 @@ class PlanFlags extends StatelessWidget {
     final t = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final issues = [...plan.issues]..sort((a, b) =>
-        (a.code == 'ALLERGY_CONFLICT' ? 0 : 1).compareTo(b.code == 'ALLERGY_CONFLICT' ? 0 : 1));
+    final allergies = plan.issues.where((i) => i.code == 'ALLERGY_CONFLICT').toList();
+    final others = plan.issues.where((i) => i.code != 'ALLERGY_CONFLICT').toList();
     final warnings = showWarnings ? plan.aiWarnings.where((w) => !w.contains('_TRUNCATED')).toList() : <String>[];
-    if (issues.isEmpty && warnings.isEmpty) return const SizedBox.shrink();
+    if (allergies.isEmpty && others.isEmpty && warnings.isEmpty) return const SizedBox.shrink();
+
+    Widget row(PlanIssue i, IconData icon, Color color) => Padding(
+          padding: const EdgeInsets.only(bottom: 6),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, size: 18, color: color),
+              const SizedBox(width: 8),
+              Expanded(child: Text(issueText(context, i, plan.meals), style: text.bodyMedium?.copyWith(color: color))),
+            ],
+          ),
+        );
+
+    // Short summary of the minor flags, e.g. "28 foods without an amount · 7 meals without a time".
+    final noAmount = others.where((i) => i.code == 'MISSING_QUANTITY').length;
+    final noTime = others.where((i) => i.code == 'MISSING_TIME').length;
+    final rest = others.length - noAmount - noTime;
+    final summary = [
+      if (noAmount > 0) t.issuesNoAmount(noAmount),
+      if (noTime > 0) t.issuesNoTime(noTime),
+      if (rest > 0) t.issuesOther(rest),
+    ].join(' · ');
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (issues.isNotEmpty)
+        // Allergy conflicts matter for safety: always open, in red.
+        if (allergies.isNotEmpty)
           Card(
-            key: const Key('planIssues'),
+            key: const Key('planAllergies'),
             color: scheme.errorContainer,
             margin: const EdgeInsets.only(bottom: 12),
             child: Padding(
@@ -108,29 +131,31 @@ class PlanFlags extends StatelessWidget {
                 children: [
                   Text(t.issuesTitle, style: text.titleSmall?.copyWith(color: scheme.onErrorContainer)),
                   const SizedBox(height: 8),
-                  for (final i in issues)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            i.code == 'ALLERGY_CONFLICT' ? Icons.warning_amber_rounded : Icons.info_outline,
-                            size: 18,
-                            color: scheme.onErrorContainer,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(issueText(context, i, plan.meals),
-                                style: text.bodyMedium?.copyWith(color: scheme.onErrorContainer)),
-                          ),
-                        ],
-                      ),
-                    ),
-                  const SizedBox(height: 4),
-                  Text(t.issuesNote, style: text.bodySmall?.copyWith(color: scheme.onErrorContainer)),
+                  for (final i in allergies) row(i, Icons.warning_amber_rounded, scheme.onErrorContainer),
                 ],
               ),
+            ),
+          ),
+        // Everything else is a check-with-your-dietitian note: one quiet row that opens on tap.
+        if (others.isNotEmpty)
+          Card(
+            key: const Key('planIssues'),
+            margin: const EdgeInsets.only(bottom: 12),
+            clipBehavior: Clip.antiAlias,
+            child: ExpansionTile(
+              key: const Key('planIssuesTile'),
+              shape: const Border(),
+              collapsedShape: const Border(),
+              leading: Icon(Icons.fact_check_outlined, color: scheme.tertiary),
+              title: Text(t.issuesCount(others.length), style: text.titleSmall),
+              subtitle: summary.isEmpty ? null : Text(summary, style: text.bodySmall),
+              childrenPadding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 16),
+              expandedCrossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final i in others) row(i, Icons.info_outline, scheme.onSurfaceVariant),
+                const SizedBox(height: 4),
+                Text(t.issuesNote, style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+              ],
             ),
           ),
         if (warnings.isNotEmpty)
