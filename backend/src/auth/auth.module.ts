@@ -1,8 +1,9 @@
 import { Global, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { createRemoteJWKSet } from 'jose';
 import type { Env } from '../config/env.validation.js';
+import { AuditInterceptor } from './audit.interceptor.js';
 import { AuthGuard } from './auth.guard.js';
 import { JWKS_RESOLVER, SupabaseJwtVerifier } from './supabase-jwt.verifier.js';
 
@@ -21,6 +22,7 @@ import { JWKS_RESOLVER, SupabaseJwtVerifier } from './supabase-jwt.verifier.js';
     },
     SupabaseJwtVerifier,
     { provide: APP_GUARD, useClass: AuthGuard },
+    { provide: APP_INTERCEPTOR, useClass: AuditInterceptor },
   ],
   exports: [SupabaseJwtVerifier],
 })

@@ -2,6 +2,7 @@ import {
   type CanActivate,
   type ExecutionContext,
   Injectable,
+  Logger,
   SetMetadata,
   UnauthorizedException,
   createParamDecorator,
@@ -18,6 +19,8 @@ type AuthedRequest = Request & { user?: AuthUser };
 
 @Injectable()
 export class AuthGuard implements CanActivate {
+  private readonly log = new Logger('Auth');
+
   constructor(
     private readonly reflector: Reflector,
     private readonly verifier: SupabaseJwtVerifier,
@@ -32,10 +35,23 @@ export class AuthGuard implements CanActivate {
 
     const req = ctx.switchToHttp().getRequest<AuthedRequest>();
     const [scheme, token] = (req.headers.authorization ?? '').split(' ');
-    if (scheme !== 'Bearer' || !token) throw new UnauthorizedException();
+    if (scheme !== 'Bearer' || !token) {
+      this.rejected(req, 'no token');
+      throw new UnauthorizedException();
+    }
 
-    req.user = await this.verifier.verify(token);
+    try {
+      req.user = await this.verifier.verify(token);
+    } catch (err) {
+      this.rejected(req, 'invalid token');
+      throw err;
+    }
     return true;
+  }
+
+  /** Failed sign-ins are audited; never log the token, headers or body. */
+  private rejected(req: Request, reason: string) {
+    this.log.warn(`401 ${req.method} ${req.path} (${reason})`);
   }
 }
 

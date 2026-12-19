@@ -79,7 +79,7 @@ export class MeasurementsService {
    * (each point keeps its source). `from` omitted = all time.
    */
   async series(auth: AuthUser, metric: unknown, from: unknown) {
-    if (typeof metric !== 'string' || !(metric in SERIES)) throw new BadRequestException({ code: 'INVALID_METRIC' });
+    if (typeof metric !== 'string' || !Object.hasOwn(SERIES, metric)) throw new BadRequestException({ code: 'INVALID_METRIC' });
     const key = metric as SeriesKey;
     const start = from === undefined || from === '' ? null : assertDay(from);
     const spec = SERIES[key];

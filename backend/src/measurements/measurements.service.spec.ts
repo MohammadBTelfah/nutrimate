@@ -89,5 +89,8 @@ describe('MeasurementsService', () => {
 
   it('rejects unknown metrics', async () => {
     await expect(setup().service.series({ id: 'sb' }, 'height', undefined)).rejects.toMatchObject({ status: 400 });
+    for (const key of ['toString', '__proto__', 'constructor', 'hasOwnProperty']) {
+      await expect(setup().service.series({ id: 'sb' }, key, undefined)).rejects.toMatchObject({ status: 400 });
+    }
   });
 });

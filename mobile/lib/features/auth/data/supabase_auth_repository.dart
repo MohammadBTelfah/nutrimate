@@ -48,9 +48,16 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<SignUpResult> signUp({required String email, required String password}) async {
-    final res = await _guard(
-      () => _auth.signUp(email: email.trim(), password: password, emailRedirectTo: authRedirectUrl),
-    );
+    final AuthResponse res;
+    try {
+      res = await _guard(
+        () => _auth.signUp(email: email.trim(), password: password, emailRedirectTo: authRedirectUrl),
+      );
+    } on AuthFailure catch (e) {
+      // Don't reveal that an email is registered: answer exactly like a new sign-up.
+      if (e.kind == AuthFailureKind.emailTaken) return const SignUpResult(needsEmailConfirmation: true);
+      rethrow;
+    }
     // Supabase returns a user with no identities when the email already exists
     // (anti-enumeration); treat it as "check your email" rather than leaking it.
     return SignUpResult(needsEmailConfirmation: res.session == null);
