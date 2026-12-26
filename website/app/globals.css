@@ -1,0 +1,136 @@
+@import 'tailwindcss' source(none);
+@source '../components';
+@source '../app';
+
+@theme {
+  --color-door: #14402f;
+  --color-gloss: #1e5a43;
+  --color-gap: #0b271c;
+  --color-cream: #f0e9da;
+  --color-paper: #faf7f0;
+  --color-rail: #cfc4a3;
+  --color-green-metal: #9b9478;
+  --color-clay: #c2643f;
+  --font-display: var(--font-lalezar), sans-serif;
+  --font-body: var(--font-readex), sans-serif;
+}
+
+@layer base {
+  html { @apply bg-gap text-cream font-body; scrollbar-color: var(--color-gloss) var(--color-door); }
+  body { @apply overflow-x-clip px-1.5 sm:px-2.5 text-lg leading-relaxed; }
+  h1, h2 { @apply font-display text-balance; line-height: 1.15; }
+  h1 { font-size: clamp(2.6rem, 1.5rem + 4.1vw, 5.3rem); }
+  h2 { font-size: clamp(2.2rem, 1.5rem + 2.9vw, 4.1rem); }
+  h1 > span, #download-title > span { @apply block; }
+  h3 { @apply text-xl font-semibold; }
+  p { max-width: 34em; text-wrap: pretty; }
+  :focus-visible { @apply outline-3 outline-offset-4 outline-cream; }
+  main:focus { outline: none; }
+  section[id] { scroll-margin-top: 0; }
+}
+
+@layer components {
+  .wrap { @apply relative mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-20; }
+  .skip { @apply fixed start-4 top-4 z-50 -translate-y-24 rounded-md bg-paper px-5 py-3 text-door focus:translate-y-0; }
+
+  /* One continuous sheet of green enamel: header, hero, how, door, download. */
+  .enamel {
+    @apply bg-door;
+    /* Light falling down a curved metal door: the same column of light in every panel. */
+    background-image: linear-gradient(90deg, var(--color-gap), transparent 3%, transparent 9%, var(--color-gloss) 17%, transparent 36%, transparent 94%, var(--color-gap));
+  }
+
+  .freezer {
+    @apply relative z-10 flex items-center justify-between gap-6 mt-1.5 mb-1.5 rounded-t-[1.75rem] rounded-b-xl px-5 py-4 sm:mt-2.5 sm:px-10 lg:px-20 lg:py-6;
+    box-shadow: inset 0 2px 0 var(--color-gloss);
+  }
+  .freezer nav { @apply flex gap-x-8 text-base; }
+  .freezer nav a { @apply py-2 underline-offset-8 hover:underline; }
+  .freezer nav .wide { @apply hidden md:block; }
+  /* The maker's badge, as screwed onto old fridges. */
+  .badge { @apply flex items-center gap-2.5 rounded-full bg-cream py-1.5 ps-2.5 pe-5 font-display text-2xl leading-none text-door; }
+  .badge-mark { @apply size-9; }
+  .mark-veins { stroke: var(--color-cream); }
+
+  .handle { @apply absolute end-3 top-[12%] block w-2.5 rounded-full sm:end-5 lg:end-8 lg:w-5; height: min(46%, 24rem); background: linear-gradient(90deg, var(--color-rail), var(--color-paper) 35%, var(--color-cream) 60%, var(--color-green-metal)); box-shadow: 0 16px 16px -4px var(--color-gap); }
+  .handle::before, .handle::after { @apply absolute start-1/2 h-7 w-[170%] rounded-md bg-rail ltr:-translate-x-1/2 rtl:translate-x-1/2 lg:h-9; content: ''; box-shadow: inset 0 2px 0 var(--color-paper), 0 5px 6px -2px var(--color-gap); }
+  .handle::before { top: 7%; }
+  .handle::after { bottom: 7%; }
+
+  .hero .wrap, .download .wrap { @apply pe-11 sm:pe-14 lg:pe-20; }
+  .hero { @apply relative overflow-clip rounded-t-xl; box-shadow: inset 0 2px 0 var(--color-gloss); min-height: calc(100svh - 5.5rem); }
+  .hero-grid { @apply grid items-center gap-x-16 gap-y-12 pt-12 pb-20 lg:grid-cols-[1.25fr_1fr] lg:pt-16; min-height: inherit; }
+  .lead { @apply mt-6 text-xl; }
+  .actions { @apply mt-9 flex flex-wrap items-center gap-x-8 gap-y-5; }
+  .cta { @apply inline-block rounded-xl bg-clay px-6 py-4 whitespace-nowrap sm:px-8 text-xl font-bold text-white transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0; }
+  .text-link { @apply py-2 underline decoration-2 underline-offset-8 hover:no-underline; }
+
+  .hero-sheet { @apply w-full max-w-md justify-self-center pe-4 lg:pe-10; }
+  .sheet { @apply relative rotate-[-2.5deg] bg-paper px-6 pt-14 pb-7 text-door; box-shadow: 0 26px 34px -20px var(--color-gap); }
+  .sheet-title { @apply mb-3 text-center text-xl font-semibold; }
+  .sheet li { @apply relative grid grid-cols-[1fr_auto] gap-x-4 border-t border-rail py-2.5 leading-snug; }
+  .sheet-meal { @apply font-semibold; }
+  .sheet-time { @apply tabular-nums; }
+  .sheet-foods { @apply col-span-2 text-base; }
+  .strip { @apply absolute inset-x-0 top-1 bg-paper px-3 py-2 font-semibold opacity-0; box-shadow: 0 4px 8px -2px var(--color-gap); }
+  .magnet { @apply absolute start-1/2 -top-6 z-10 grid size-16 place-items-center rounded-full bg-cream text-door ltr:-translate-x-1/2 rtl:translate-x-1/2; box-shadow: inset 0 0 0 3px var(--color-rail), 0 7px 9px -3px var(--color-gap); }
+  .magnet svg { @apply size-10; }
+  .magnet-big { @apply static mb-8 size-24 ltr:translate-x-0 rtl:translate-x-0; }
+  .magnet-big svg { @apply size-15; }
+
+  .how { @apply relative overflow-clip py-24 lg:flex lg:min-h-svh lg:items-center lg:py-10; }
+  .how-grid { @apply grid items-center gap-x-12 gap-y-16 lg:grid-cols-[1fr_1.6fr]; }
+  .steps { @apply mt-10 grid gap-8; counter-reset: step; }
+  .steps li { @apply relative ps-14; counter-increment: step; }
+  .steps li::before { @apply absolute start-0 top-0 font-display text-4xl leading-none; content: counter(step); }
+  .steps p { @apply mt-1; }
+  .how-stage { @apply relative mx-auto w-full max-w-[44rem]; height: min(82svh, 118vw, 37rem); }
+  .how-sheet { @apply absolute start-0 top-[12%] w-[62%] text-[0.94rem] lg:w-[45%]; }
+  .phone { @apply overflow-hidden rounded-[2rem] border-[7px] border-gap bg-cream; box-shadow: 0 24px 36px -20px var(--color-gap); }
+  .phone img { @apply block h-auto w-full; }
+  .how-stage .phone { @apply absolute top-1/2 -translate-y-1/2; height: 100%; aspect-ratio: 600 / 1299; }
+  .how-stage .phone-review { @apply start-[14%] lg:start-[32%]; }
+  .how-stage .phone-today { @apply end-0; }
+
+  .week { @apply text-door; }
+  .week :focus-visible { @apply outline-door; }
+  .week-stage { @apply relative overflow-clip bg-cream; box-shadow: inset 0 0 0 6px var(--color-paper), inset 0 0 0 8px var(--color-rail); }
+  .week-grid { @apply grid gap-x-16 gap-y-8 py-14 lg:min-h-svh lg:grid-cols-[1fr_1.25fr] lg:py-0; }
+  .week-copy { @apply lg:flex lg:h-svh lg:min-h-[40rem] lg:flex-col lg:pt-[9svh]; }
+  .week-copy p { @apply mt-4; }
+  .week-copy .note { @apply border-s-4 border-gloss ps-4 text-base; }
+  .phone-week { @apply mt-10 hidden w-64 shrink-0 lg:block; }
+  .shelves { @apply grid lg:h-svh lg:min-h-[40rem] lg:grid-rows-7 lg:pt-3 lg:pb-7; }
+  .shelf { @apply relative grid grid-cols-[4.2rem_1fr] items-end gap-3 pt-2 pb-2.5 lg:grid-cols-[5rem_1fr]; border-block-end: 7px solid var(--color-paper); box-shadow: 0 2px 0 var(--color-rail); }
+  .shelf-day { @apply self-center font-semibold; }
+  .shelf ul { @apply grid grid-cols-3 gap-3; }
+  .dish { @apply flex flex-col items-center justify-end text-center lg:flex-row lg:items-end lg:gap-2 lg:text-start; }
+  .food { @apply -mb-2.5 block w-16 shrink-0 xl:w-22; height: auto; }
+  .dish-name { @apply sr-only text-sm leading-tight lg:not-sr-only; }
+
+  .door { @apply absolute inset-0 hidden text-cream; }
+  .door-face { @apply absolute inset-0 grid place-content-center justify-items-center px-9 sm:px-14; }
+  .door-question { @apply max-w-4xl text-center font-display text-balance; font-size: clamp(2.6rem, 1.4rem + 5vw, 6rem); line-height: 1.15; }
+  .door-paper { @apply opacity-0; }
+  .door-paper .sheet { @apply w-[min(22rem,74vw)]; }
+  .motion .door { @apply block; transform-origin: right center; will-change: transform; }
+  [dir='ltr'].motion .door { transform-origin: left center; }
+
+  .download { @apply relative overflow-clip rounded-b-xl py-28 lg:flex lg:min-h-svh lg:items-center; }
+  .download-grid { @apply grid items-center gap-16 lg:grid-cols-[1.4fr_1fr]; }
+  .phone-last { @apply hidden w-72 justify-self-center lg:block; }
+  .hint { @apply mt-6 text-base; }
+  .footer { @apply py-8 text-base; margin-block: 0.375rem; border-radius: 0.75rem 0.75rem 1.75rem 1.75rem; }
+
+  .motion .week-stage { height: 100svh; }
+  /* Shelves must fit one screen while the fridge is pinned. */
+  @media (max-width: 1023px), (max-height: 639px) {
+    .motion .week-grid { min-height: 100svh; align-content: center; padding-block: 1.5rem; }
+    .shelf { grid-template-columns: 4.2rem 1fr; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-sheet .sheet { transform-origin: 50% 0; animation: hang 900ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+  @keyframes hang { from { transform: rotate(5deg); } }
+}

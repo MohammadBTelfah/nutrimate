@@ -48,4 +48,4 @@ Android emulator reaches the host via `10.0.2.2`; iOS simulator uses `localhost`
 | `API_BASE_URL` | mobile | no | backend base URL |
 | `SUPABASE_URL`, `SUPABASE_ANON_KEY` | mobile | yes | publishable key only (`sb_publishable_…`) |
 
-Server-only secrets (Supabase service role, Firebase Admin, AI provider key) must never be placed in `mobile/`.
+Server-only secrets (Supabase secret key, AI provider key) must never be placed in `mobile/`.

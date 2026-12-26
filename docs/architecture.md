@@ -4,8 +4,7 @@
 Flutter app ──HTTPS + Supabase JWT──▶ NestJS /api/v1 ──▶ MongoDB Atlas
      │                                    │
      └── Supabase Auth (login/signup)     ├── Supabase Storage (private buckets, signed URLs)
-                                          ├── AI provider (server-side only)
-                                          └── Firebase Admin (FCM push)
+                                          └── AI provider (server-side only)
 ```
 
 ## Decisions
