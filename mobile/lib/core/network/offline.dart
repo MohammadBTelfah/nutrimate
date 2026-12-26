@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../features/tracking/domain/tracking.dart' show Nutrients, Totals;
 import '../locale/locale_controller.dart';
 
 const _cacheKey = 'offline_cache', _queueKey = 'offline_queue';
@@ -15,6 +16,12 @@ const _cachedPaths = ['/plans', '/dashboard', '/meal-logs', '/water', '/fasting'
 /// Writes that are queued while offline and sent when the connection is back.
 const _queuedPaths = ['/meal-logs', '/water'];
 const _maxCached = 80, _maxQueued = 100;
+
+/// Request extra: the logged items with their values, shown until the server has them. Never sent.
+const localItemsKey = 'localItems';
+
+Map<String, dynamic> _totals(Iterable<Map<dynamic, dynamic>> items) =>
+    Totals.sum(items.map((i) => Nutrients.fromJson(i.cast<String, dynamic>()))).toJson();
 
 bool isNetworkError(DioException e) => switch (e.type) {
       DioExceptionType.connectionError || DioExceptionType.connectionTimeout || DioExceptionType.sendTimeout => true,
@@ -131,14 +138,14 @@ class OfflineInterceptor extends Interceptor {
     if (_queued(o) && o.data is Map) {
       final body = Map<String, dynamic>.from(o.data as Map);
       if (await _store.enqueue({'path': o.path, 'data': body})) {
-        return handler.resolve(Response(requestOptions: o, data: await _optimistic(o.path, body), statusCode: 201));
+        return handler.resolve(Response(requestOptions: o, data: await _optimistic(o.path, body, o.extra[localItemsKey] as List?), statusCode: 201));
       }
     }
     handler.next(err);
   }
 
   /// What the server would answer, built locally, and folded into the cached day so screens show it.
-  Future<Map<String, dynamic>> _optimistic(String path, Map<String, dynamic> body) async {
+  Future<Map<String, dynamic>> _optimistic(String path, Map<String, dynamic> body, List<dynamic>? localItems) async {
     final id = 'pending-${DateTime.now().microsecondsSinceEpoch}-${_seq++}';
     final date = body['date'] as String;
     if (path == '/water') {
@@ -151,7 +158,7 @@ class OfflineInterceptor extends Interceptor {
       return _asJson(day);
     }
     final items = [
-      for (final i in (body['items'] as List? ?? []).cast<Map>()) {'basis': 'user', ...i.cast<String, dynamic>()},
+      for (final i in (localItems ?? body['items'] as List? ?? []).cast<Map>()) {'basis': 'user', ...i.cast<String, dynamic>()},
     ];
     final log = {
       'id': id,
@@ -163,7 +170,7 @@ class OfflineInterceptor extends Interceptor {
       'notes': body['notes'],
       'choices': body['choices'] ?? [],
       'items': items,
-      'totals': {},
+      'totals': _totals(items),
     };
     final key = '/meal-logs?date=$date';
     if (_store.read(key) case final Map cached) {
@@ -173,6 +180,10 @@ class OfflineInterceptor extends Interceptor {
           if (body['planMealId'] == null || l['planMealId'] != body['planMealId']) l,
         log,
       ];
+      day['consumed'] = _totals([
+        for (final l in (day['logs'] as List).cast<Map>())
+          if (l['status'] == 'eaten') ...(l['items'] as List? ?? []).cast<Map>(),
+      ]);
       await _store.write(key, day);
     }
     return _asJson(log);

@@ -152,6 +152,23 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   }
 }
 
+/// The assistant marks key words as **bold**; everything else stays as written.
+List<TextSpan> boldSpans(String s) {
+  final spans = <TextSpan>[];
+  s.splitMapJoin(
+    RegExp(r'\*\*(.+?)\*\*'),
+    onMatch: (m) {
+      spans.add(TextSpan(text: m[1], style: const TextStyle(fontWeight: FontWeight.bold)));
+      return '';
+    },
+    onNonMatch: (t) {
+      if (t.isNotEmpty) spans.add(TextSpan(text: t));
+      return '';
+    },
+  );
+  return spans;
+}
+
 class _Bubble extends StatelessWidget {
   const _Bubble({super.key, required this.message});
   final ChatMessage message;
@@ -170,7 +187,10 @@ class _Bubble extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           border: mine ? null : Border.all(color: context.softSurface),
         ),
-        child: SelectableText(message.text, style: TextStyle(color: mine ? Colors.white : null, height: 1.4)),
+        child: SelectableText.rich(
+          TextSpan(children: mine ? [TextSpan(text: message.text)] : boldSpans(message.text)),
+          style: TextStyle(color: mine ? Colors.white : null, height: 1.4),
+        ),
       ),
     );
   }

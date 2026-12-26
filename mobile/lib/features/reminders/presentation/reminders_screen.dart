@@ -49,23 +49,29 @@ class RemindersScreen extends ConsumerWidget {
           ),
         );
 
-    Widget toggle(String key, IconData icon, String title, String note, bool value, ValueChanged<bool> on) => Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            IconBadge(icon),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: text.titleMedium),
-                  const SizedBox(height: 2),
-                  Text(note, style: text.bodySmall?.copyWith(color: context.muted)),
-                ],
-              ),
+    Widget toggle(String key, IconData icon, String title, String note, bool value, ValueChanged<bool> on) => MergeSemantics(
+          child: InkWell(
+            canRequestFocus: false,
+            onTap: () => on(!value),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                IconBadge(icon),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title, style: text.titleMedium),
+                      const SizedBox(height: 2),
+                      Text(note, style: text.bodySmall?.copyWith(color: context.muted)),
+                    ],
+                  ),
+                ),
+                Switch(key: Key(key), value: value, onChanged: on),
+              ],
             ),
-            Switch(key: Key(key), value: value, onChanged: on),
-          ],
+          ),
         );
 
     return Scaffold(

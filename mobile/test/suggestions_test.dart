@@ -11,6 +11,7 @@ import 'package:nutrimate/features/nutrition_plans/domain/nutrition_plan.dart';
 import 'package:nutrimate/features/profile/domain/health_profile.dart';
 import 'package:nutrimate/features/progress_photos/data/progress_photos_repository.dart';
 import 'package:nutrimate/features/reminders/domain/reminders.dart';
+import 'package:nutrimate/features/tracking/data/tracking_repository.dart';
 import 'package:nutrimate/features/tracking/domain/tracking.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -232,6 +233,26 @@ void main() {
       expect(replayed.map((r) => r['path']), ['/water', '/meal-logs']);
       expect(store.pending.value, 0);
       expect(store.synced.value, 1);
+    });
+
+    test('meals logged offline show their calories at once; the server still gets only what it expects', () async {
+      final repo = ApiTrackingRepository(dio);
+      await repo.day('2026-12-17');
+      adapter.online = false;
+
+      final log = await repo.saveLog(const LogDraft(date: '2026-12-17', status: LogStatus.eaten, name: 'Snack', items: [
+        LogItem(foodId: 'f1', name: 'Apple', amount: 100, unit: 'g', nutrients: Nutrients(calories: 52, proteinG: 0.3, carbsG: 14, fatG: 0.2)),
+      ]));
+      expect((log.totals.calories, log.totals.incompleteItems), (52, 0));
+      await repo.saveLog(const LogDraft(date: '2026-12-17', status: LogStatus.eaten, planMealId: 'b', asPlanned: true, name: 'Breakfast', items: [
+        LogItem(name: 'Breakfast', nutrients: Nutrients(calories: 400), basis: 'plan'),
+      ]));
+      await repo.saveLog(const LogDraft(date: '2026-12-17', status: LogStatus.skipped, planMealId: 'l', name: 'Lunch'));
+
+      final day = await repo.day('2026-12-17');
+      expect((day.consumed.calories, day.consumed.incompleteItems), (452, 1));
+      expect(store.queued[0]['data']['items'], [{'foodId': 'f1', 'name': 'Apple', 'amount': 100.0}]);
+      expect((store.queued[1]['data'] as Map).containsKey('items'), isFalse);
     });
 
     test('sign-out clears saved copies and the queue', () async {

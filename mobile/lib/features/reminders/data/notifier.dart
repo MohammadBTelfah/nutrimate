@@ -96,7 +96,7 @@ class LocalNotifier implements ReminderNotifier {
     required String title,
     required String body,
     required String route,
-  }) =>
+  }) async =>
       _plugin.zonedSchedule(
         id: id,
         // An absolute instant: correct whatever the device's time zone.
@@ -112,8 +112,10 @@ class LocalNotifier implements ReminderNotifier {
           ),
           iOS: const DarwinNotificationDetails(),
         ),
-        // Inexact: no exact-alarm permission; Android may delay by a few minutes.
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        // Inexact alarms may arrive up to an hour late, so they are only the fallback.
+        androidScheduleMode: await _android?.canScheduleExactNotifications() ?? false
+            ? AndroidScheduleMode.exactAllowWhileIdle
+            : AndroidScheduleMode.inexactAllowWhileIdle,
         title: title,
         body: body,
         payload: route,

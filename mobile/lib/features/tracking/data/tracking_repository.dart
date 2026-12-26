@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_failure.dart';
+import '../../../core/network/offline.dart';
 import '../domain/tracking.dart';
 
 abstract interface class TrackingRepository {
@@ -58,7 +59,12 @@ class ApiTrackingRepository implements TrackingRepository {
 
   @override
   Future<MealLog> saveLog(LogDraft draft) =>
-      _call(() async => MealLog.fromJson((await _dio.post<Map<String, dynamic>>('/meal-logs', data: draft.toJson())).data!));
+      _call(() async => MealLog.fromJson((await _dio.post<Map<String, dynamic>>(
+        '/meal-logs',
+        data: draft.toJson(),
+        options: Options(extra: {localItemsKey: [for (final i in draft.items) i.toLocalJson()]}),
+      ))
+          .data!));
 
   @override
   Future<void> deleteLog(String id) => _call(() => _dio.delete<void>('/meal-logs/$id'));

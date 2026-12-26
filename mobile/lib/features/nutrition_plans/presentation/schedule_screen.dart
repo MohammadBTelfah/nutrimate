@@ -175,6 +175,19 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
               status: status,
               planMealId: meal.id,
               asPlanned: asPlanned,
+              items: [
+                if (asPlanned)
+                  LogItem(
+                    name: meal.name,
+                    nutrients: Nutrients(
+                      calories: meal.shown.calories,
+                      proteinG: meal.shown.proteinG,
+                      carbsG: meal.shown.carbsG,
+                      fatG: meal.shown.fatG,
+                    ),
+                    basis: meal.usesEstimate ? 'estimate' : 'plan',
+                  ),
+              ],
               choices: choices,
               name: meal.name,
               time: meal.effectiveTime,

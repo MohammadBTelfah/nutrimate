@@ -47,6 +47,9 @@ class Totals {
         incompleteItems: (j['incompleteItems'] as num?)?.toInt() ?? 0,
       );
 
+  Map<String, dynamic> toJson() =>
+      {'calories': calories, 'proteinG': proteinG, 'carbsG': carbsG, 'fatG': fatG, 'incompleteItems': incompleteItems};
+
   static Totals sum(Iterable<Nutrients> items) {
     double c = 0, p = 0, cb = 0, f = 0;
     var missing = 0;
@@ -124,6 +127,10 @@ class LogItem {
           ...nutrients.toJson(),
           if (basis == 'estimate') 'basis': 'estimate',
         };
+
+  /// The item with the values known here, to show until the server has computed them.
+  Map<String, dynamic> toLocalJson() =>
+      {'foodId': foodId, 'name': name, 'amount': amount, 'unit': unit, ...nutrients.toJson(), 'basis': basis};
 }
 
 enum LogStatus { eaten, skipped, later }
@@ -180,6 +187,8 @@ class LogDraft {
   final LogStatus status;
   final String? planMealId, time, notes;
   final bool asPlanned;
+
+  /// What was eaten. For [asPlanned] it is only shown while offline: the server reads the plan itself.
   final List<LogItem> items;
   final List<String> choices;
 

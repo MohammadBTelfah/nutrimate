@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/network/api_failure.dart';
@@ -127,7 +128,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final v = Validators(t);
-    final loc = MaterialLocalizations.of(context);
     final isEdit = widget.initial != null;
 
     return Scaffold(
@@ -191,7 +191,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         },
                         child: InputDecorator(
                           decoration: InputDecoration(labelText: t.dateOfBirth, errorText: field.errorText),
-                          child: Text(_dob == null ? t.selectDate : loc.formatMediumDate(_dob!)),
+                          child: Text(_dob == null ? t.selectDate : DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag()).format(_dob!)),
                         ),
                       ),
                     ),

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nutrimate/features/auth/domain/auth_repository.dart';
 import 'package:nutrimate/features/profile/domain/health_profile.dart';
 import 'package:nutrimate/features/reminders/domain/reminders.dart';
+import 'package:nutrimate/l10n/app_localizations_en.dart';
 
 import 'app_test.dart' show tall;
 import 'fakes.dart';
@@ -89,6 +90,20 @@ void main() {
 
     await tapKey(tester, 'mealReminders');
     expect(n.scheduled, isEmpty);
+  });
+
+  testWidgets('tapping the text of a reminder turns it on and off', (tester) async {
+    await open(tester);
+    await tapKey(tester, 'openMenu');
+    await tapKey(tester, 'nav_reminders');
+    bool on() => tester.widget<Switch>(find.byKey(const Key('waterReminders'))).value;
+    final label = find.text(AppLocalizationsEn().waterRemindersTitle);
+    await tester.tap(label);
+    await tester.pumpAndSettle();
+    expect(on(), isTrue);
+    await tester.tap(label);
+    await tester.pumpAndSettle();
+    expect(on(), isFalse);
   });
 
   testWidgets('denied permission keeps reminders off and says why', (tester) async {

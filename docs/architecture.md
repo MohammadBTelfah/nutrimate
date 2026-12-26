@@ -39,7 +39,7 @@ Note: `#C2643F` with white text has ~4:1 contrast — use it for large/bold labe
 - Local notifications only (`flutter_local_notifications`); no push server, no data leaves the phone. Settings live in SharedPreferences (`reminder_settings`), validated on load.
 - `planReminders` (pure, unit-tested) builds 7 days of meal and water reminders from the active plan's effective times. It skips today's recorded meals, today's water once the goal is reached, past times and quiet hours (which may cross midnight).
 - `reminderSyncProvider` is watched at the app root while signed in, so any change to the settings, plan, logs or water replaces the scheduled set. IDs: meals 1000–4999, water 5000–8999, "remind me later" 9000+ (kept across syncs; cancelled when the meal is recorded).
-- Android: `POST_NOTIFICATIONS` and `RECEIVE_BOOT_COMPLETED` plus the plugin's receivers. Alarms are inexact, so no exact-alarm permission is needed. compileSdk 37 and core library desugaring are required by the plugin.
+- Android: `POST_NOTIFICATIONS` and `RECEIVE_BOOT_COMPLETED` plus the plugin's receivers. Alarms are exact (`USE_EXACT_ALARM`, `SCHEDULE_EXACT_ALARM` up to Android 12L), because inexact ones can arrive an hour late. Google Play limits `USE_EXACT_ALARM` to alarm and calendar apps, so a Play release would need the user to grant `SCHEDULE_EXACT_ALARM` instead. compileSdk 37 and core library desugaring are required by the plugin.
 - Notification text never contains logged food or health values, only the meal name and time. A tap opens `/schedule` or `/water` (allow-listed). Sign-out cancels all reminders.
 
 ## Weekly plans
