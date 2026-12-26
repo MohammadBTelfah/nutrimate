@@ -40,7 +40,19 @@ Never put a secret in git. `.env`, `mobile/env/*.json`, `key.properties` and sig
 3. Attach the APK to a GitHub release. The newest one is then always at:
    `https://github.com/<account>/<repository>/releases/latest/download/<file>.apk`
 
-> Release builds are still signed with the debug key (`mobile/android/app/build.gradle.kts`). Add a private signing key before publishing: an app signed with another key can't update an installed one.
+### Signing key
+
+Release builds use the key described by `~/nutrimate-signing/key.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`), outside the project. Set `NUTRIMATE_KEY_PROPERTIES` to use another path. Without that file the build falls back to the debug key, which is fine for trying the app but must not be published.
+
+Back up the whole folder somewhere private. Installed apps only accept updates signed with the same key, so losing it means everyone has to uninstall and install again.
+
+Check the signature before publishing: `apksigner verify --print-certs <file>.apk` should show `CN=NutriMate`.
+
+If the build stops in `lintVitalAnalyzeRelease` with `NoSuchMethodError`, run it with Java 21 or newer, for example the one inside Android Studio:
+
+```bash
+GRADLE_OPTS='-Dorg.gradle.java.home="C:/Program Files/Android/Android Studio/jbr"' flutter build apk --release --dart-define-from-file=env/prod.json
+```
 
 The link works for everyone only if the repository is public.
 
