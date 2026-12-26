@@ -6,6 +6,8 @@
 
 **Your dietitian's plan, wherever you are.**
 
+**[Website · الموقع](https://nutrimate-azure-alpha.vercel.app)** &nbsp;|&nbsp; **[Download for Android · تنزيل لأندرويد](https://github.com/MohammadBTelfah/nutrimate/releases/latest/download/nutrimate.apk)**
+
 [![Backend](https://github.com/MohammadBTelfah/nutrimate/actions/workflows/backend.yml/badge.svg)](https://github.com/MohammadBTelfah/nutrimate/actions/workflows/backend.yml)
 [![Mobile](https://github.com/MohammadBTelfah/nutrimate/actions/workflows/mobile.yml/badge.svg)](https://github.com/MohammadBTelfah/nutrimate/actions/workflows/mobile.yml)
 [![Website](https://github.com/MohammadBTelfah/nutrimate/actions/workflows/website.yml/badge.svg)](https://github.com/MohammadBTelfah/nutrimate/actions/workflows/website.yml)
