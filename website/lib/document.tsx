@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import type { Content } from './content';
 import { siteUrl } from './env';
 import { fontVars } from './fonts';
+import { privacy, privacyPath } from './privacy';
 import '@/app/globals.css';
 
 export const viewport: Viewport = { themeColor: '#14402F' };
@@ -16,6 +17,21 @@ export async function Document({ t, children }: { t: Content; children: ReactNod
       <body>{children}</body>
     </html>
   );
+}
+
+export function policyMetadata(t: Content): Metadata {
+  const { title, description } = privacy[t.lang];
+  const page = pageMetadata(t);
+  const url = privacyPath(t.lang);
+  const full = `${title} | ${t.brand}`;
+  return {
+    ...page,
+    title: full,
+    description,
+    alternates: { canonical: url, languages: { ar: '/privacy', en: '/en/privacy', 'x-default': '/privacy' } },
+    openGraph: { ...page.openGraph, url, title: full, description },
+    twitter: { ...page.twitter, title: full, description },
+  };
 }
 
 export function pageMetadata(t: Content): Metadata {

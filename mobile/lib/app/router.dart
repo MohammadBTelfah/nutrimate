@@ -17,6 +17,7 @@ import '../features/tracking/presentation/log_meal_screen.dart';
 import '../features/tracking/presentation/water_screen.dart';
 import '../features/measurements/presentation/progress_screen.dart';
 import '../features/nutrition_plans/presentation/compare_screen.dart';
+import '../features/account/delete_account_screen.dart';
 import '../features/nutrition_plans/presentation/manual_plan_screen.dart';
 import '../features/nutrition_plans/presentation/plan_detail_screen.dart';
 import '../features/nutrition_plans/presentation/plans_screen.dart';
@@ -87,6 +88,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           time: state.uri.queryParameters['time'],
         ),
       ),
+      GoRoute(path: '/account/delete', builder: (_, _) => const DeleteAccountScreen()),
       GoRoute(path: '/reminders', builder: (_, _) => const RemindersScreen()),
       GoRoute(path: '/assistant', builder: (_, _) => const AssistantScreen()),
       GoRoute(path: '/weekly', builder: (_, _) => const WeeklyScreen()),

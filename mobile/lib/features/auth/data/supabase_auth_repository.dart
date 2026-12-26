@@ -64,6 +64,10 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<void> confirmPassword(String password) =>
+      _guard(() => _auth.signInWithPassword(email: _auth.currentUser?.email, password: password));
+
+  @override
   Future<void> signOut() => _guard(() => _auth.signOut());
 
   @override

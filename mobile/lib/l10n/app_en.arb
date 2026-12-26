@@ -1372,5 +1372,14 @@
   "generatingStep5": "Arranging all 7 days",
   "generateCardTitle": "Couldn't see your dietitian?",
   "generateCardBody": "Get a 7-day plan like your last one, as a PDF too.",
-  "errGenerationInProgress": "A plan is already being made, or one was just made. Check your plans list."
+  "errGenerationInProgress": "A plan is already being made, or one was just made. Check your plans list.",
+  "privacyPolicy": "Privacy policy",
+  "signupPrivacy": "By creating an account you agree to the privacy policy. Tap to read it.",
+  "deleteAccount": "Delete account",
+  "deleteAccountBody": "This deletes your account and all your data: health profile, plans, body reports, photos, and your meal, water, fasting and measurement records.",
+  "deleteAccountForever": "This is permanent. Your data can't be brought back.",
+  "deleteAccountPassword": "Enter your password to confirm",
+  "deleteAccountConfirm": "Delete my account for good",
+  "accountDeleted": "Your account and all its data were deleted.",
+  "errAccountDelete": "Your account wasn't fully deleted. Try again."
 }

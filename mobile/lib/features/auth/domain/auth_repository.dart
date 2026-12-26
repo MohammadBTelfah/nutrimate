@@ -32,6 +32,8 @@ abstract interface class AuthRepository {
   Future<String?> accessToken();
   Future<void> signIn({required String email, required String password});
   Future<SignUpResult> signUp({required String email, required String password});
+  /// Checks the current user's password; throws [AuthFailure] when it is wrong.
+  Future<void> confirmPassword(String password);
   Future<void> signOut();
   Future<void> sendPasswordReset(String email);
   Future<void> updatePassword(String newPassword);

@@ -4,6 +4,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { type Env, validateEnv } from './config/env.validation.js';
+import { AccountModule } from './account/account.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { BodyReportsModule } from './body-reports/body-reports.module.js';
 import { DashboardModule } from './dashboard/dashboard.module.js';
@@ -41,6 +42,7 @@ import { ProfilesModule } from './profiles/profiles.module.js';
       ],
     }),
     AuthModule,
+    AccountModule,
     StorageModule,
     AiModule,
     AssistantModule,

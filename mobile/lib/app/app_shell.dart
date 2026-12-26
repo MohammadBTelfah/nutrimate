@@ -9,6 +9,7 @@ import '../core/theme/app_colors.dart';
 import '../features/tracking/presentation/tracking_providers.dart';
 import '../core/network/offline.dart';
 import '../core/theme/theme_mode_controller.dart';
+import '../features/account/privacy_link.dart';
 import '../features/auth/data/supabase_auth_repository.dart';
 import '../features/reminders/data/notifier.dart';
 import '../features/profile/presentation/profile_controller.dart';
@@ -258,6 +259,16 @@ class AppDrawer extends ConsumerWidget {
                   item('nav_report', Icons.picture_as_pdf_rounded, t.reportTitle, '/report', push: true),
                   item('nav_reminders', Icons.notifications_rounded, t.remindersTitle, '/reminders', push: true),
                   item('nav_profile', Icons.person_rounded, t.editProfile, '/profile/edit', push: true),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+                    child: ListTile(
+                      key: const Key('nav_privacy'),
+                      leading: const Icon(Icons.privacy_tip_rounded),
+                      title: Text(t.privacyPolicy),
+                      onTap: () => openPrivacyPolicy(context, ref),
+                    ),
+                  ),
+                  item('nav_delete_account', Icons.person_remove_rounded, t.deleteAccount, '/account/delete', push: true),
                 ],
               ),
             ),

@@ -8,6 +8,10 @@ export class User {
 
   @Prop({ trim: true, lowercase: true, maxlength: 254 })
   email?: string;
+
+  /** Set once the account is deleted; only the bare id remains, for a day. */
+  @Prop({ type: Date })
+  deletedAt?: Date;
 }
 
 export type UserDocument = HydratedDocument<User>;

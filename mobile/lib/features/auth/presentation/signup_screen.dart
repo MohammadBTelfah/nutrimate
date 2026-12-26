@@ -6,6 +6,7 @@ import '../../../core/network/api_failure.dart';
 import '../../../core/validation/validators.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/form_widgets.dart';
+import '../../account/privacy_link.dart';
 import '../data/supabase_auth_repository.dart';
 
 class SignupScreen extends ConsumerStatefulWidget {
@@ -102,7 +103,11 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 const SizedBox(height: 24),
                 FormError(_error),
                 SubmitButton(key: const Key('signupSubmit'), label: t.signUp, busy: _busy, onPressed: _submit),
-                gap16,
+                TextButton(
+                  key: const Key('signupPrivacy'),
+                  onPressed: () => openPrivacyPolicy(context, ref),
+                  child: Text(t.signupPrivacy, textAlign: TextAlign.center),
+                ),
                 Wrap(
                   alignment: WrapAlignment.center,
                   crossAxisAlignment: WrapCrossAlignment.center,

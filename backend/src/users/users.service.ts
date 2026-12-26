@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import type { Model } from 'mongoose';
 import type { AuthUser } from '../auth/supabase-jwt.verifier.js';
@@ -26,15 +26,25 @@ export class UsersService {
 
     const doc = await this.users
       .findOneAndUpdate(
-        { supabaseId: auth.id },
+        { supabaseId: auth.id, deletedAt: { $exists: false } },
         { $setOnInsert: { supabaseId: auth.id }, ...(auth.email ? { $set: { email: auth.email } } : {}) },
         { upsert: true, new: true, runValidators: true },
       )
       .orFail()
-      .exec();
+      .exec()
+      .catch((err: { code?: number }) => {
+        // Duplicate id: this account was deleted, and the token was issued before that.
+        if (err.code === 11000) throw new UnauthorizedException();
+        throw err;
+      });
     this.cache.delete(auth.id);
     if (this.cache.size >= USER_CACHE_MAX) this.cache.delete(this.cache.keys().next().value!);
     this.cache.set(auth.id, { doc, email: auth.email, until: now + USER_CACHE_TTL_MS });
     return doc;
+  }
+
+  /** Makes the next request ask the database again. */
+  forget(supabaseId: string) {
+    this.cache.delete(supabaseId);
   }
 }

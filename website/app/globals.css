@@ -122,6 +122,20 @@
   .hint { @apply mt-6 text-base; }
   .footer { @apply py-8 text-base; margin-block: 0.375rem; border-radius: 0.75rem 0.75rem 1.75rem 1.75rem; }
 
+  .footer-row { @apply flex flex-wrap items-center justify-between gap-x-10 gap-y-3; }
+
+  /* The policy is a sheet of paper: dark text, one readable column. */
+  .policy { @apply rounded-xl bg-paper text-door; }
+  .policy :focus-visible { @apply outline-door; }
+  .policy article { @apply max-w-3xl py-14 sm:py-20; }
+  .policy h1 { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem); }
+  .policy h2 { @apply mt-12 text-3xl; }
+  .policy p { @apply mt-4; }
+  .policy .policy-date { @apply mt-2 text-base; }
+  .policy ul { @apply mt-4 grid list-disc gap-2 ps-6; }
+  .policy .policy-contact { @apply mt-12 font-semibold; }
+  .policy-contact a { @apply underline underline-offset-4; overflow-wrap: anywhere; }
+
   .motion .week-stage { height: 100svh; }
   /* Shelves must fit one screen while the fridge is pinned. */
   @media (max-width: 1023px), (max-height: 639px) {

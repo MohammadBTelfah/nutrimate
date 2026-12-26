@@ -4,6 +4,9 @@ import { type SupabaseClient, createClient } from '@supabase/supabase-js';
 import type { Env } from '../config/env.validation.js';
 import { UPLOAD_MIME_TYPES } from './file-signature.js';
 
+/** Top-level folders; each holds one folder per user id. */
+export const USER_FILE_FOLDERS = ['plans', 'body-reports', 'progress-photos'] as const;
+
 /**
  * One private Supabase Storage bucket for all user files (plans, body reports...),
  * foldered by purpose. Files are only reachable through short-lived signed URLs.
@@ -73,6 +76,17 @@ export class FileStorageService implements OnModuleInit {
     const { data, error } = await this.storage().createSignedUrl(path, seconds);
     if (error || !data) throw new ServiceUnavailableException({ code: 'STORAGE_ERROR' });
     return data.signedUrl;
+  }
+
+  /** Removes every file in a folder; throws when any can't be removed. */
+  async removeFolder(folder: string) {
+    for (;;) {
+      const { data, error } = await this.storage().list(folder, { limit: 100 });
+      if (error) throw new ServiceUnavailableException({ code: 'STORAGE_ERROR' });
+      if (data.length === 0) return;
+      const removed = await this.storage().remove(data.map((f) => `${folder}/${f.name}`));
+      if (removed.error || removed.data.length === 0) throw new ServiceUnavailableException({ code: 'STORAGE_ERROR' });
+    }
   }
 
   async remove(path: string) {

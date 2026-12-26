@@ -169,6 +169,31 @@ test('the mouse wheel reaches the end of the page', async ({ page }) => {
   await expect(page.locator('footer')).toBeInViewport();
 });
 
+for (const l of [
+  { path: '/privacy', home: '/', other: '/en/privacy', h1: 'سياسة الخصوصية', del: 'حذف الحساب والبيانات' },
+  { path: '/en/privacy', home: '/en', other: '/privacy', h1: 'Privacy policy', del: 'Deleting your account and data' },
+]) {
+  test(`privacy policy: ${l.path}`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    await page.goto(l.home);
+    await expect(page.locator('footer').getByRole('link', { name: l.h1 })).toHaveAttribute('href', l.path);
+    for (const viewport of [{ width: 320, height: 568 }, desktop]) {
+      await page.setViewportSize(viewport);
+      await page.goto(l.path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    }
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(l.h1);
+    await expect(page.locator('#delete').getByRole('heading')).toHaveText(l.del);
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', new RegExp(`${l.path}$`));
+    await expect(page.locator('header nav a')).toHaveAttribute('href', l.other);
+    // A real address: people must be able to ask about their data.
+    await expect(page.locator('a[href^="mailto:"]')).toHaveText(/^[^@\s]+@[^@\s]+\.[a-z]+$/);
+    expect(errors).toEqual([]);
+  });
+}
+
 test('security headers', async ({ request }) => {
   const one = (await request.get('/')).headers();
   const two = (await request.get('/')).headers();

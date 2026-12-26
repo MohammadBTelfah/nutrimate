@@ -8,6 +8,7 @@ The backend verifies the token against Supabase JWKS (ES256), checks `iss`, `aud
 | GET | `/health` | public | 1 | ✅ `{status, database}`; 503 when DB down |
 | GET | `/profile` | JWT | 2 | ✅ `{profile, estimates}`; 404 `PROFILE_NOT_FOUND` before onboarding |
 | PUT | `/profile` | JWT | 2 | ✅ create/update; returns `{profile, estimates}` |
+| DELETE | `/account` | JWT | – | ✅ 204; permanently deletes the user's files, records and sign-in. 503 `ACCOUNT_DELETE_FAILED` can be retried. Older tokens then get 401 |
 | POST | `/measurements` · DELETE `/measurements/:id` | JWT | 5+ | ✅ weight / waist / hip / chest / arm / thigh / body fat % entry (kg·lb, cm·in converted; range-checked) |
 | GET | `/measurements/series?metric=&from=` | JWT | 5+ | ✅ one metric over time from entries + confirmed reports, each point with its source; weight adds target and progress |
 | GET | `/plans` | JWT | 3 | ✅ history (newest first, ≤100 summaries) |

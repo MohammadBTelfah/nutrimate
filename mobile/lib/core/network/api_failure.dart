@@ -68,6 +68,7 @@ String? _codeMessage(AppLocalizations t, String code) => switch (code) {
       'PLAN_ACTIVE' => t.errPlanActive,
       'AI_DAILY_LIMIT' => t.errAiDailyLimit,
       'AI_BUDGET_REACHED' => t.errAiBudget,
+      'ACCOUNT_DELETE_FAILED' || 'ACCOUNT_DELETE_UNAVAILABLE' => t.errAccountDelete,
       'FAST_RUNNING' => t.errFastRunning,
       'INVALID_START' => t.errFastStart,
       'IMAGE_REQUIRED' => t.errUnsupportedFile,

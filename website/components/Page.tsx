@@ -1,5 +1,6 @@
 import type { Content } from '@/lib/content';
 import { links } from '@/lib/env';
+import { privacy, privacyPath } from '@/lib/privacy';
 import { Food } from './Food';
 import { Mark } from './Mark';
 import { Motion } from './Motion';
@@ -141,7 +142,10 @@ export function Page({ t }: { t: Content }) {
       </main>
 
       <footer className="footer enamel">
-        <div className="wrap"><p>{t.download.disclaimer}</p></div>
+        <div className="wrap footer-row">
+          <p>{t.download.disclaimer}</p>
+          <a className="text-link" href={privacyPath(t.lang)}>{privacy[t.lang].title}</a>
+        </div>
       </footer>
       <Motion />
     </>
