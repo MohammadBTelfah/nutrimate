@@ -895,6 +895,7 @@
   },
   "editItem": "Edit item",
   "errAiDailyLimit": "You've reached today's limit for this AI feature. Try again tomorrow.",
+  "errAiBudget": "The AI has reached today's limit for all users. Try again tomorrow.",
   "errAiTemporary": "The AI couldn't answer right now. Try again in a moment.",
   "assistantTitle": "Nutrition assistant",
   "assistantIntro": "Ask about your plan, today's meals or water. Answers use your records in the app. This is not medical advice; for medical questions ask your dietitian or doctor.",

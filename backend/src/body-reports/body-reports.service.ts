@@ -206,7 +206,11 @@ export class BodyReportsService implements OnModuleInit {
       const code = err instanceof ExtractionError ? err.code : 'INTERNAL';
       if (code === 'INTERNAL') this.log.error(`Extraction pipeline error for report ${id.toString()}`);
       await this.reports
-        .updateOne({ _id: id, status: 'extracting' }, { $set: { status: 'failed', failureCode: code } })
+        .updateOne({ _id: id, status: 'extracting' }, {
+          $set: { status: 'failed', failureCode: code },
+          // Nothing was read, so it doesn't use up one of the attempts.
+          ...(code === 'AI_BUDGET_REACHED' && { $inc: { attempts: -1 } }),
+        })
         .catch(() => this.log.error('Could not record extraction failure'));
     }
   }

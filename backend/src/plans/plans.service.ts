@@ -269,7 +269,11 @@ export class PlansService implements OnModuleInit {
       const code = err instanceof ExtractionError ? err.code : 'INTERNAL';
       if (code === 'INTERNAL') this.log.error(`Extraction pipeline error for plan ${planId.toString()}`);
       await this.plans
-        .updateOne({ _id: planId, status: 'extracting' }, { $set: { status: 'failed', failureCode: code } })
+        .updateOne({ _id: planId, status: 'extracting' }, {
+          $set: { status: 'failed', failureCode: code },
+          // Nothing was read, so it doesn't use up one of the attempts.
+          ...(code === 'AI_BUDGET_REACHED' && { $inc: { attempts: -1 } }),
+        })
         .catch(() => this.log.error('Could not record extraction failure'));
     }
   }

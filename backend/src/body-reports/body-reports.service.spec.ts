@@ -129,4 +129,15 @@ describe('BodyReportsService', () => {
     await flush();
     expect((reports.updateOne.mock.calls[0] as unknown[])[1]).toEqual({ $set: { status: 'failed', failureCode: 'AI_BUSY' } });
   });
+
+  it('the daily AI budget does not use up an attempt', async () => {
+    const { service, reports, ai } = setup();
+    ai.extract.mockRejectedValue(new ExtractionError('AI_BUDGET_REACHED'));
+    await service.upload(auth, { buffer: PDF, size: PDF.length });
+    await flush();
+    expect((reports.updateOne.mock.calls[0] as unknown[])[1]).toEqual({
+      $set: { status: 'failed', failureCode: 'AI_BUDGET_REACHED' },
+      $inc: { attempts: -1 },
+    });
+  });
 });

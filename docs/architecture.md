@@ -62,6 +62,7 @@ All three features call Claude through `DocumentAiService` on the server; the ke
 - **Assistant chat** (`POST /assistant/chat`): the client sends the conversation (≤20 turns, ≤2000 chars each); the server adds the user's own data for today (profile goal/allergies, today's and tomorrow's plan meals, recorded meals, water, latest weight). Conversations are not stored. The system prompt forbids diagnosis and changing the dietitian's plan.
 - **Weekly summary** (`POST /assistant/insights`): the server counts the last 7 days from records (planned/eaten/skipped, extra meals, average recorded calories, water-goal days, weight change); the AI only writes the summary from those numbers. No AI call when nothing was recorded.
 - **Limits:** per user per UTC day: 20 photos, 60 chat messages, 5 summaries (`aiusage` collection: counts only). A failed AI call gives the count back. Over the limit → 429 `AI_DAILY_LIMIT`. Route throttles also apply.
+- **Overall cost cap:** `AI_DAILY_BUDGET_USD` per UTC day for all users together, plan and report reading included (`aibudget` collection: one amount per day). Each call sets its highest cost aside first and is then corrected to the real token cost. When a call doesn't fit → `AI_BUDGET_REACHED`. Update `PRICES` in `ai-budget.service.ts` when the model changes.
 
 ## Fasting timer
 

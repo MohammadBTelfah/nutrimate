@@ -416,7 +416,7 @@ Answer in ${LANG_NAME[dto.lang]}.` }], {
       await q.release();
       if (err instanceof ExtractionError) {
         this.log.warn(`${kind} failed: ${err.code}`);
-        const status = err.code === 'AI_NOT_CONFIGURED' ? HttpStatus.SERVICE_UNAVAILABLE : HttpStatus.BAD_GATEWAY;
+        const status = err.code === 'AI_NOT_CONFIGURED' || err.code === 'AI_BUDGET_REACHED' ? HttpStatus.SERVICE_UNAVAILABLE : HttpStatus.BAD_GATEWAY;
         throw new HttpException({ code: err.code }, status);
       }
       throw err;

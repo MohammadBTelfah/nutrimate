@@ -74,7 +74,7 @@ The backend verifies the token against Supabase JWKS (ES256), checks `iss`, `aud
 
 **Consistency flags (`issues[]`, never auto-corrected):** `MISSING_TIME`, `MISSING_QUANTITY`, `MACRO_CALORIE_MISMATCH` (4P+4C+9F vs written kcal, >max(50, 15%)), `DAILY_TOTAL_MISMATCH` (sum of meals vs written daily kcal, >max(100, 10%)), `ALLERGY_CONFLICT` (food text matches a profile allergy; Arabic-normalized, word match only, not a guarantee), `NO_MEALS`.
 
-**Failure codes:** `NOT_A_PLAN`, `FILE_UNREADABLE`, `AI_BUSY`, `AI_UNAVAILABLE`, `AI_REFUSED`, `AI_TRUNCATED`, `AI_INVALID_OUTPUT`, `AI_NOT_CONFIGURED`, `INTERRUPTED`, `INTERNAL`.
+**Failure codes:** `NOT_A_PLAN`, `FILE_UNREADABLE`, `AI_BUSY`, `AI_UNAVAILABLE`, `AI_REFUSED`, `AI_TRUNCATED`, `AI_INVALID_OUTPUT`, `AI_NOT_CONFIGURED`, `AI_BUDGET_REACHED`, `INTERRUPTED`, `INTERNAL`.
 **Error codes:** `FILE_REQUIRED` 400, `UNSUPPORTED_FILE` 415, `FILE_TOO_LARGE` 413, `UPLOAD_LIMIT`/`RETRY_LIMIT` 429, `EXTRACTION_IN_PROGRESS` 409, `PLAN_NOT_IN_REVIEW`/`PLAN_NOT_CONFIRMED`/`PLAN_ACTIVE` 409, `STORAGE_NOT_CONFIGURED`/`AI_NOT_CONFIGURED` 503.
 
 ## Body composition (Phase 4)
@@ -115,7 +115,7 @@ Entries: `{type, value, unit, date, source: home|clinic|gym|other, note?}`; stor
 | POST | /assistant/chat | `{messages[{role:user|assistant, content}], date, time?, lang}` | ≤20 messages, last one from the user → `{reply}`. Not stored. |
 | POST | /assistant/insights | `{to, lang}` | → `{stats, summary: {headline, wins[], focus[], tip} | null}` |
 
-Errors: 429 `AI_DAILY_LIMIT` (daily limit), 503 `AI_NOT_CONFIGURED`, 502 `AI_BUSY`/`AI_UNAVAILABLE`/`AI_INVALID_OUTPUT`/`AI_REFUSED`.
+Errors: 429 `AI_DAILY_LIMIT` (daily limit), 503 `AI_NOT_CONFIGURED` or `AI_BUDGET_REACHED` (daily cost cap for all users), 502 `AI_BUSY`/`AI_UNAVAILABLE`/`AI_INVALID_OUTPUT`/`AI_REFUSED`.
 Meal log items without `foodId` accept `basis: "estimate"` (values from a reviewed photo estimate).
 
 ## Fasting

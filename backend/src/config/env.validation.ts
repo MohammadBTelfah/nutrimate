@@ -40,6 +40,8 @@ export const envSchema = z.object({
     .regex(/^[a-z0-9-]{3,63}$/)
     .default('nutrimate-files'),
   ANTHROPIC_API_KEY: optionalSecret,
+  // Highest AI spend per UTC day for all users together. 0 turns the AI features off.
+  AI_DAILY_BUDGET_USD: z.coerce.number().min(0).max(1000).default(3),
   PLAN_MAX_UPLOAD_MB: z.coerce.number().int().min(1).max(25).default(10),
 });
 

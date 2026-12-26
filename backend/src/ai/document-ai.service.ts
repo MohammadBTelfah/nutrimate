@@ -1,10 +1,14 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
+import type { ParsedBetaMessage } from '@anthropic-ai/sdk/lib/beta-parser';
+import type { BetaMessageStream } from '@anthropic-ai/sdk/lib/BetaMessageStream';
 import { Global, Injectable, Logger, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { MongooseModule } from '@nestjs/mongoose';
 import type { z } from 'zod';
 import type { Env } from '../config/env.validation.js';
 import type { UploadMimeType } from '../storage/file-signature.js';
+import { AiBudget, AiBudgetSchema, AiBudgetService, actualCost, maxCost } from './ai-budget.service.js';
 
 export const DOCUMENT_MODEL = 'claude-opus-5-5';
 
@@ -39,7 +43,10 @@ export class DocumentAiService {
   private readonly log = new Logger(DocumentAiService.name);
   private readonly client: Anthropic | null;
 
-  constructor(config: ConfigService<Env, true>) {
+  constructor(
+    config: ConfigService<Env, true>,
+    private readonly budget: AiBudgetService,
+  ) {
     const apiKey = config.get('ANTHROPIC_API_KEY', { infer: true });
     this.client = apiKey ? new Anthropic({ apiKey, maxRetries: 2, timeout: 240_000 }) : null;
   }
@@ -63,22 +70,21 @@ export class DocumentAiService {
     opts: ExtractOptions<S>,
   ): Promise<z.infer<S>> {
     if (!this.client) throw new ExtractionError('AI_NOT_CONFIGURED');
-    let message;
-    try {
-      message = await this.client.beta.messages
-        .stream({
-          model: DOCUMENT_MODEL,
-          max_tokens: opts.maxTokens ?? 32_000,
-          betas: ['server-side-fallback-2026-07-01'],
-          fallbacks: 'default',
-          system: opts.system,
-          output_config: { effort: opts.effort ?? 'medium', format: betaZodOutputFormat(opts.schema) },
-          messages: [{ role: 'user', content }],
-        })
-        .finalMessage();
-    } catch (err) {
-      throw new ExtractionError(this.errorCode(err));
-    }
+    const client = this.client;
+    const maxTokens = opts.maxTokens ?? 32_000;
+    const text = content.reduce((n, b) => n + (b.type === 'text' ? b.text.length : 0), opts.system.length);
+    const files = content.filter((b) => b.type !== 'text').length;
+    const message = await this.paid(maxCost(text, files, maxTokens), () =>
+      client.beta.messages.stream({
+        model: DOCUMENT_MODEL,
+        max_tokens: maxTokens,
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default',
+        system: opts.system,
+        output_config: { effort: opts.effort ?? 'medium', format: betaZodOutputFormat(opts.schema) },
+        messages: [{ role: 'user', content }],
+      }),
+    );
 
     if (message.stop_reason === 'refusal') throw new ExtractionError('AI_REFUSED');
     if (message.stop_reason === 'max_tokens') throw new ExtractionError('AI_TRUNCATED');
@@ -91,31 +97,47 @@ export class DocumentAiService {
   /** A plain-text reply to a conversation (the assistant). */
   async reply(system: string, turns: ChatTurn[], maxTokens = 4_000): Promise<string> {
     if (!this.client) throw new ExtractionError('AI_NOT_CONFIGURED');
-    let message;
-    try {
-      message = await this.client.beta.messages
-        .stream({
-          model: DOCUMENT_MODEL,
-          max_tokens: maxTokens,
-          betas: ['server-side-fallback-2026-07-01'],
-          fallbacks: 'default',
-          system,
-          output_config: { effort: 'low' },
-          messages: turns.map((t) => ({ role: t.role, content: t.content })),
-        })
-        .finalMessage();
-    } catch (err) {
-      throw new ExtractionError(this.errorCode(err));
-    }
+    const client = this.client;
+    const text = turns.reduce((n, t) => n + t.content.length, system.length);
+    const message = await this.paid(maxCost(text, 0, maxTokens), () =>
+      client.beta.messages.stream({
+        model: DOCUMENT_MODEL,
+        max_tokens: maxTokens,
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default',
+        system,
+        output_config: { effort: 'low' },
+        messages: turns.map((t) => ({ role: t.role, content: t.content })),
+      }),
+    );
     if (message.stop_reason === 'refusal') throw new ExtractionError('AI_REFUSED');
-    const text = message.content
+    const answer = message.content
       .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === 'text')
       .map((b) => b.text)
       .join('\n')
       .trim();
-    if (!text) throw new ExtractionError('AI_INVALID_OUTPUT');
+    if (!answer) throw new ExtractionError('AI_INVALID_OUTPUT');
     this.log.log(`reply model=${message.model} in=${message.usage.input_tokens} out=${message.usage.output_tokens}`);
-    return text;
+    return answer;
+  }
+
+  /** Every paid request goes through here: its highest cost is set aside first, then corrected to the real one. */
+  private async paid<T>(cost: number, start: () => BetaMessageStream<T>): Promise<ParsedBetaMessage<T>> {
+    const reservation = await this.budget.reserve(cost);
+    if (!reservation) throw new ExtractionError('AI_BUDGET_REACHED');
+    let seen: Anthropic.Beta.BetaMessage | undefined;
+    try {
+      const stream = start();
+      stream.on('streamEvent', (_event, snapshot) => (seen = snapshot));
+      const message = await stream.finalMessage();
+      await reservation.settle(actualCost(message.model, message.usage));
+      return message;
+    } catch (err) {
+      // No answer started: nothing billed. Cut off midway: the real cost is unknown, so the reserved amount stays.
+      if (!seen) await reservation.settle(0);
+      else if (seen.stop_reason) await reservation.settle(actualCost(seen.model, seen.usage));
+      throw new ExtractionError(this.errorCode(err));
+    }
   }
 
   private errorCode(err: unknown): string {
@@ -139,5 +161,9 @@ export class DocumentAiService {
 }
 
 @Global()
-@Module({ providers: [DocumentAiService], exports: [DocumentAiService] })
+@Module({
+  imports: [MongooseModule.forFeature([{ name: AiBudget.name, schema: AiBudgetSchema }])],
+  providers: [DocumentAiService, AiBudgetService],
+  exports: [DocumentAiService],
+})
 export class AiModule {}

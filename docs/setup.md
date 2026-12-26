@@ -45,6 +45,7 @@ Android emulator reaches the host via `10.0.2.2`; iOS simulator uses `localhost`
 | `SUPABASE_SECRET_KEY` | backend | for plans | `sb_secret_…`, server only; private Storage bucket |
 | `SUPABASE_STORAGE_BUCKET` | backend | no | default `nutrimate-files` (folders `plans/`, `body-reports/`); created private on boot |
 | `ANTHROPIC_API_KEY` | backend | for plans | server only; reads uploaded plans (~$0.10–0.15 per plan) |
+| `AI_DAILY_BUDGET_USD` | backend | no | default 3; highest AI spend per UTC day for all users together, 0 turns the AI off |
 | `PLAN_MAX_UPLOAD_MB` | backend | no | default 10 (images are always ≤5 MB) |
 | `API_BASE_URL` | mobile | no | backend base URL |
 | `SUPABASE_URL`, `SUPABASE_ANON_KEY` | mobile | yes | publishable key only (`sb_publishable_…`) |

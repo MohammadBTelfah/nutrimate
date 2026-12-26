@@ -67,6 +67,7 @@ String? _codeMessage(AppLocalizations t, String code) => switch (code) {
       'STORAGE_NOT_CONFIGURED' || 'AI_NOT_CONFIGURED' => t.errPlansUnavailable,
       'PLAN_ACTIVE' => t.errPlanActive,
       'AI_DAILY_LIMIT' => t.errAiDailyLimit,
+      'AI_BUDGET_REACHED' => t.errAiBudget,
       'FAST_RUNNING' => t.errFastRunning,
       'INVALID_START' => t.errFastStart,
       'IMAGE_REQUIRED' => t.errUnsupportedFile,
@@ -80,5 +81,6 @@ String extractionFailureMessage(AppLocalizations t, String? code) => switch (cod
       'FILE_UNREADABLE' => t.failUnreadable,
       'AI_BUSY' || 'AI_UNAVAILABLE' || 'INTERRUPTED' => t.failTemporary,
       'AI_NOT_CONFIGURED' => t.errPlansUnavailable,
+      'AI_BUDGET_REACHED' => t.errAiBudget,
       _ => t.failGeneric,
     };
