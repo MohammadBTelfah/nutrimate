@@ -29,8 +29,9 @@ bool isNetworkError(DioException e) => switch (e.type) {
       _ => false,
     };
 
+/// "time" is left out: the dashboard sends the current minute, and one copy per day is enough.
 String _key(RequestOptions o) {
-  final q = o.queryParameters.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
+  final q = o.queryParameters.entries.where((e) => e.key != 'time').toList()..sort((a, b) => a.key.compareTo(b.key));
   return '${o.path}?${q.map((e) => '${e.key}=${e.value}').join('&')}';
 }
 
@@ -155,6 +156,7 @@ class OfflineInterceptor extends Interceptor {
       day['totalMl'] = (day['totalMl'] as num) + ml;
       day['entries'] = [...(day['entries'] as List? ?? []), {'id': id, 'ml': ml, 'at': DateTime.now().toUtc().toIso8601String()}];
       await _store.write(key, day);
+      await _foldIntoDashboard(date, waterMl: ml);
       return _asJson(day);
     }
     final items = [
@@ -173,8 +175,12 @@ class OfflineInterceptor extends Interceptor {
       'totals': _totals(items),
     };
     final key = '/meal-logs?date=$date';
+    Map<dynamic, dynamic>? replaced;
     if (_store.read(key) case final Map cached) {
       final day = Map<String, dynamic>.from(cached);
+      if (body['planMealId'] != null) {
+        replaced = (day['logs'] as List? ?? []).cast<Map>().where((l) => l['planMealId'] == body['planMealId']).firstOrNull;
+      }
       day['logs'] = [
         for (final l in (day['logs'] as List? ?? []).cast<Map>())
           if (body['planMealId'] == null || l['planMealId'] != body['planMealId']) l,
@@ -186,7 +192,33 @@ class OfflineInterceptor extends Interceptor {
       ]);
       await _store.write(key, day);
     }
+    await _foldIntoDashboard(date, log: log, replaced: replaced);
     return _asJson(log);
+  }
+
+  /// Adds an offline record to the saved dashboard, so the home screen counts it too.
+  Future<void> _foldIntoDashboard(String date, {int waterMl = 0, Map<dynamic, dynamic>? log, Map<dynamic, dynamic>? replaced}) async {
+    final key = '/dashboard?date=$date';
+    final saved = _store.read(key);
+    if (saved is! Map) return;
+    final d = _asJson(saved.cast<String, dynamic>());
+    final water = d['water'] as Map<String, dynamic>, meals = d['meals'] as Map<String, dynamic>, consumed = d['consumed'] as Map<String, dynamic>;
+    water['totalMl'] = (water['totalMl'] as num) + waterMl;
+    for (final (l, sign) in [(replaced, -1), (log, 1)]) {
+      if (l == null) continue;
+      final status = l['status'] as String;
+      meals[status] = (meals[status] as num? ?? 0) + sign;
+      if (status != 'eaten') continue;
+      if (l['planMealId'] != null) meals['eatenPlanned'] = (meals['eatenPlanned'] as num? ?? 0) + sign;
+      for (final MapEntry(key: k, value: v) in _totals((l['items'] as List).cast<Map>()).entries) {
+        final sum = (consumed[k] as num? ?? 0) + sign * (v as num);
+        consumed[k] = k == 'incompleteItems' ? sum : (sum * 10).round() / 10;
+      }
+    }
+    final target = (d['targets'] as Map?)?['calories'] as num?;
+    if (target != null) d['remainingCalories'] = ((target - (consumed['calories'] as num? ?? 0)) * 10).round() / 10;
+    if (log?['planMealId'] != null && (d['upcomingMeal'] as Map?)?['id'] == log!['planMealId']) d['upcomingMeal'] = null;
+    await _store.write(key, d);
   }
 
   /// Same shape and types as a server reply.

@@ -1,7 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nutrimate/features/auth/domain/auth_repository.dart';
+import 'package:nutrimate/features/body_composition/presentation/body_reports_screen.dart';
+import 'package:nutrimate/features/nutrition_plans/presentation/plans_screen.dart';
 import 'package:nutrimate/features/profile/domain/health_profile.dart';
+import 'package:nutrimate/features/reminders/data/notifier.dart';
 import 'package:nutrimate/features/reminders/domain/reminders.dart';
 import 'package:nutrimate/l10n/app_localizations_en.dart';
 
@@ -46,6 +49,14 @@ void main() {
     test('quiet hours may cross midnight', () {
       const s = ReminderSettings(quietEnabled: true, quietStart: '22:00', quietEnd: '07:00');
       expect([inQuietHours(s, 23 * 60), inQuietHours(s, 6 * 60), inQuietHours(s, 7 * 60), inQuietHours(s, 12 * 60)], [true, true, false, false]);
+    });
+
+    test('the weekly pair can be set to any time of day', () {
+      List<DateTime> at(String time) =>
+          [for (final r in run(ReminderSettings(weeklyEnabled: true, weeklyDay: now.weekday, weeklyTime: time))) r.at];
+      expect(at('14:00'), [DateTime(2026, 12, 17, 14), DateTime(2026, 12, 17, 17)]);
+      expect(at('21:30'), [DateTime(2026, 12, 17, 21, 30), DateTime(2026, 12, 17, 23)]);
+      expect(at('23:05'), [DateTime(2026, 12, 17, 23, 5), DateTime(2026, 12, 17, 23, 5)]);
     });
 
     test('stored settings are validated; bad values fall back to defaults', () {
@@ -135,5 +146,29 @@ void main() {
     n.tapCtrl.add('/water');
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('waterTotal')), findsOneWidget);
+  });
+
+  for (final (route, screen) in [('/body', BodyReportsScreen), ('/plans', PlansScreen)]) {
+    testWidgets('tapping a weekly reminder opens $route over the home screen', (tester) async {
+      final n = await open(tester);
+      n.tapCtrl.add(route);
+      await tester.pumpAndSettle();
+      expect(find.byType(screen), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('waterTile')), findsOneWidget);
+    });
+  }
+
+  testWidgets('every scheduled reminder has a screen that may be opened', (tester) async {
+    final n = await open(tester);
+    await tapKey(tester, 'openMenu');
+    await tapKey(tester, 'nav_reminders');
+    for (final k in ['mealReminders', 'waterReminders', 'weeklyReminders']) {
+      await tapKey(tester, k);
+    }
+    final routes = {for (final r in n.scheduled.values) r.route};
+    expect(routes, containsAll(['/schedule', '/water', '/body', '/plans']));
+    expect(notificationRoutes, containsAll(routes));
   });
 }

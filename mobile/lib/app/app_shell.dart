@@ -52,10 +52,10 @@ class _AppShellState extends ConsumerState<AppShell> {
   /// Tabs replace the current screen; other screens open on top so Back works.
   void _open(String route) {
     if (!mounted) return;
-    if (route == '/fasting') {
-      context.push(route);
-    } else {
+    if (_tabs.any((d) => d.path == route)) {
       context.go(route);
+    } else {
+      context.push(route);
     }
   }
 

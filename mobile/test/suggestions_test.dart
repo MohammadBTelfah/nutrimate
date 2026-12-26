@@ -54,6 +54,14 @@ class _Adapter implements HttpClientAdapter {
     final data = switch (o.path) {
       '/meal-logs' when o.method == 'GET' => {'date': '2026-12-17', 'logs': [], 'consumed': {}},
       '/water' when o.method == 'GET' => {'date': '2026-12-17', 'totalMl': 250, 'goalMl': 2800, 'entries': []},
+      '/dashboard' => {
+          'weight': {}, 'targets': {'calories': 2000}, 'planned': null, 'remainingCalories': 1900,
+          'consumed': {'calories': 100, 'proteinG': 5, 'carbsG': 0, 'fatG': 0, 'incompleteItems': 0},
+          'water': {'totalMl': 250, 'goalMl': 2800},
+          'meals': {'planned': 3, 'eaten': 1, 'eatenPlanned': 0, 'skipped': 0, 'later': 0},
+          'upcomingMeal': {'id': 'b', 'name': 'Breakfast', 'time': '12:30'},
+          'latestBody': null,
+        },
       _ => {'ok': true},
     };
     return ResponseBody.fromString(jsonEncode(data), 200, headers: {'content-type': ['application/json']});
@@ -253,6 +261,30 @@ void main() {
       expect((day.consumed.calories, day.consumed.incompleteItems), (452, 1));
       expect(store.queued[0]['data']['items'], [{'foodId': 'f1', 'name': 'Apple', 'amount': 100.0}]);
       expect((store.queued[1]['data'] as Map).containsKey('items'), isFalse);
+    });
+
+    test('the home screen counts what was recorded offline, also minutes later', () async {
+      final repo = ApiTrackingRepository(dio);
+      await repo.dashboard('2026-12-17', '12:00');
+      await repo.day('2026-12-17');
+      adapter.online = false;
+
+      await repo.addWater('2026-12-17', 500);
+      LogDraft breakfast(LogStatus s, double kcal) => LogDraft(date: '2026-12-17', status: s, planMealId: 'b', name: 'Breakfast', items: [
+            LogItem(name: 'Eggs', nutrients: Nutrients(calories: kcal, proteinG: 12.2, carbsG: 1, fatG: 10)),
+          ]);
+      await repo.saveLog(breakfast(LogStatus.eaten, 400));
+      var d = await repo.dashboard('2026-12-17', '12:07');
+      expect((d.consumed.calories, d.consumed.proteinG, d.remainingCalories, d.waterMl), (500, 17.2, 1500, 750));
+      expect((d.eaten, d.eatenPlanned, d.upcoming), (2, 1, null));
+
+      // Recording the same planned meal again replaces it.
+      await repo.saveLog(breakfast(LogStatus.eaten, 300));
+      d = await repo.dashboard('2026-12-17', '12:08');
+      expect((d.consumed.calories, d.consumed.proteinG, d.remainingCalories, d.eaten, d.eatenPlanned), (400, 17.2, 1600, 2, 1));
+      await repo.saveLog(breakfast(LogStatus.skipped, 0));
+      d = await repo.dashboard('2026-12-17', '12:09');
+      expect((d.consumed.calories, d.remainingCalories, d.eaten, d.eatenPlanned, d.skipped), (100, 1900, 1, 0, 1));
     });
 
     test('sign-out clears saved copies and the queue', () async {

@@ -187,8 +187,8 @@ List<PlannedReminder> planReminders({
     if (settings.weeklyEnabled && day.weekday == settings.weeklyDay) {
       final t = minutesOf(settings.weeklyTime)!;
       final checkIn = DateTime(day.year, day.month, day.day, 0, t);
-      // The plan reminder comes 3 hours later, but never after 23:00.
-      final plan = DateTime(day.year, day.month, day.day, 0, (t + 180).clamp(t, 23 * 60));
+      // The plan reminder comes 3 hours later, but not after 23:00 (or with the check-in, when that is later).
+      final plan = DateTime(day.year, day.month, day.day, 0, t >= 23 * 60 ? t : (t + 180).clamp(t, 23 * 60));
       if (checkIn.isAfter(now)) out.add(PlannedReminder(id: weeklyIdBase, at: checkIn, kind: ReminderKind.checkIn));
       if (plan.isAfter(now)) out.add(PlannedReminder(id: weeklyIdBase + 1, at: plan, kind: ReminderKind.newPlan));
     }

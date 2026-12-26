@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 /// Device notifications. Only these routes may be opened from a notification.
-const notificationRoutes = {'/schedule', '/water', '/fasting'};
+const notificationRoutes = {'/schedule', '/water', '/fasting', '/body', '/plans'};
 
 abstract interface class ReminderNotifier {
   /// Asks the system for permission if needed; true when notifications can be shown.
