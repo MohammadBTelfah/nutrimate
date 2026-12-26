@@ -22,7 +22,8 @@ Never put a secret in git. `.env`, `mobile/env/*.json`, `key.properties` and sig
 4. Check `https://<service>.onrender.com/api/v1/health`.
 
 **Good to know**
-- The free service sleeps after 15 minutes without requests, and the next request is slow while it wakes.
+- The free service sleeps after 15 minutes without requests. Waking took 28 seconds when measured, so the app waits up to 90 seconds for a reply.
+- `TRUST_PROXY_HOPS` must match the number of proxies in front of the server, or the rate limit counts the wrong address. On Render, 3 was measured to give one steady counter per address that forged `X-Forwarded-For` headers can't change. Measure again after moving hosts: call `/api/v1/health` repeatedly, with and without a forged header, and check that `x-ratelimit-remaining` drops by one each time.
 - The build uses SWC because `tsc` needs more memory than the free plan has. `npm run typecheck` runs in GitHub Actions instead.
 - A push to `main` that changes `backend/` deploys again.
 
