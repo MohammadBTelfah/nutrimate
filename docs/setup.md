@@ -40,6 +40,7 @@ Android emulator reaches the host via `10.0.2.2`; iOS simulator uses `localhost`
 | `PORT` | backend | no | default 3000 |
 | `CORS_ORIGINS` | backend | no | browser origins only |
 | `THROTTLE_TTL_MS`, `THROTTLE_LIMIT` | backend | no | rate limit |
+| `TRUST_PROXY_HOPS` | backend | no | proxies before the server, default 3 (Render); wrong values break the per-visitor rate limit |
 | `SUPABASE_URL` | backend | yes | https; JWT issuer / JWKS source |
 | `SUPABASE_SECRET_KEY` | backend | for plans | `sb_secret_…`, server only; private Storage bucket |
 | `SUPABASE_STORAGE_BUCKET` | backend | no | default `nutrimate-files` (folders `plans/`, `body-reports/`); created private on boot |

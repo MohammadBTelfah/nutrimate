@@ -15,7 +15,8 @@ final tokenProviderProvider = Provider<TokenProvider>(
 BaseOptions _options() => BaseOptions(
       baseUrl: Env.apiBaseUrl,
       connectTimeout: const Duration(seconds: 15),
-      receiveTimeout: const Duration(seconds: 30),
+      // The free server sleeps when idle; the first reply can take over a minute while it wakes.
+      receiveTimeout: const Duration(seconds: 90),
       headers: {'Accept': 'application/json'},
     );
 

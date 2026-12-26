@@ -24,6 +24,9 @@ export const envSchema = z.object({
     ),
   THROTTLE_TTL_MS: z.coerce.number().int().positive().default(60_000),
   THROTTLE_LIMIT: z.coerce.number().int().positive().default(100),
+  // Proxies between the visitor and this server; the rate limit counts per visitor address.
+  // Too low: visitors share one limit. Too high: the address can be forged. Measured on Render: 3.
+  TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(10).default(3),
   // JWT issuer + JWKS source. https only.
   SUPABASE_URL: z
     .url()

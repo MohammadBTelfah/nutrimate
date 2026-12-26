@@ -12,7 +12,7 @@ async function bootstrap() {
   const config = app.get(ConfigService<Env, true>);
 
   app.useBodyParser('json', { limit: '1mb' });
-  app.set('trust proxy', 1);
+  app.set('trust proxy', config.get('TRUST_PROXY_HOPS', { infer: true }));
   configureApp(app, config.get('CORS_ORIGINS', { infer: true }));
   app.enableShutdownHooks();
 

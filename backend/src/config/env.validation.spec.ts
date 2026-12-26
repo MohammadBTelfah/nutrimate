@@ -21,6 +21,14 @@ describe('validateEnv', () => {
     expect(env.CORS_ORIGINS).toEqual(['https://a.com', 'https://b.com']);
   });
 
+  it('accepts only a sane number of proxy hops', () => {
+    expect(validateEnv(base).TRUST_PROXY_HOPS).toBe(3);
+    expect(validateEnv({ ...base, TRUST_PROXY_HOPS: '0' }).TRUST_PROXY_HOPS).toBe(0);
+    for (const bad of ['-1', '99', 'true']) {
+      expect(() => validateEnv({ ...base, TRUST_PROXY_HOPS: bad })).toThrow(/TRUST_PROXY_HOPS/);
+    }
+  });
+
   it('rejects a missing MongoDB URI', () => {
     expect(() => validateEnv({})).toThrow(/MONGODB_URI/);
   });
